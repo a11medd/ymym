@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ymym — for نن عين احمد 🎄🎮</title>
+  <meta name="description" content="ymym — 17-Day Super Mario Winter World Christmas & New Year Advent Arcade" />
+
+  <!-- Google Fonts: Press Start 2P (8-Bit Arcade) + Cairo (Egyptian Arabic) + Noto Color Emoji -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Noto+Color+Emoji&family=Press+Start+2P&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Pixel Snowfall & Fireworks Canvas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Scenery Horizon: Pixel Clouds, Christmas Pine Trees & Snowy Brick Ground -->
+  <div class="winter-scenery" aria-hidden="true">
+    <div class="pixel-cloud cloud-1"></div>
+    <div class="pixel-cloud cloud-2"></div>
+    <div class="pixel-cloud cloud-3"></div>
+    <div class="horizon-trees">
+      <div class="pixel-pine pine-1"></div>
+      <div class="pixel-pine pine-2"></div>
+      <div class="pixel-pine pine-3"></div>
+      <div class="pixel-pine pine-4"></div>
+    </div>
+    <div class="snowy-ground"></div>
+  </div>
+
+  <!-- Native Local Audio File (Starts directly at 0:34 via Media Fragment + JS seek) -->
+  <audio id="bg-audio" src="snowman.mp3#t=34" preload="auto"></audio>
+
+  <!-- ========================================================================
+       TOP RETRO ARCADE HUD
+       ======================================================================== -->
+  <header class="arcade-hud" dir="ltr">
+    <div class="hud-left">
+      <button type="button" id="hud-logo" class="hud-logo-btn" title="ymym">
+        <span class="hud-logo-text">YMYM</span>
+        <span class="hud-logo-sub">WINTER WORLD</span>
+      </button>
+    </div>
+
+    <div class="hud-stats">
+      <div class="hud-stat">
+        <span class="hud-stat-label">CLEARED</span>
+        <span class="hud-stat-val"><span id="hud-cleared">0</span>/17</span>
+      </div>
+      <div class="hud-stat">
+        <span class="hud-stat-label">COINS</span>
+        <span class="hud-stat-val">🪙 <span id="hud-coins">000</span></span>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <button type="button" id="music-toggle-btn" class="pixel-btn pixel-btn-gold hud-music-btn">
+        🎵 PLAY
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       SECRET ADMIN PANEL (Click YMYM logo 10 consecutive times to toggle)
+       ======================================================================== -->
+  <aside id="admin-panel" class="admin-panel is-hidden" dir="ltr" aria-label="Secret Admin Panel">
+    <div class="admin-header">
+      <span>★ ADMIN CHEAT MODE ★</span>
+      <button type="button" id="admin-close-btn" class="pixel-btn pixel-btn-red btn-xs">X</button>
+    </div>
+    <div class="admin-actions">
+      <button type="button" id="admin-unlock-btn" class="pixel-btn pixel-btn-green btn-sm">
+        UNLOCK ALL 17 DAYS: OFF
+      </button>
+      <button type="button" id="admin-reset-btn" class="pixel-btn pixel-btn-red btn-sm">
+        RESET PROGRESS
+      </button>
+    </div>
+    <div id="admin-jump-grid" class="admin-jump-grid"></div>
+  </aside>
+
+  <!-- ========================================================================
+       MAIN VIEWPORT CONTAINER
+       ======================================================================== -->
+  <main class="game-shell">
+    <!-- WORLD MAP SCREEN -->
+    <section id="world-map-screen" class="world-map-screen">
+      <div class="hero-banner pixel-box box-red">
+        <h1 class="hero-title" dir="ltr">
+          <span class="en-inline">for</span>
+          <span class="ar-inline" dir="rtl">نن عين احمد</span>
+        </h1>
+        <div class="hero-ymym-sub" dir="ltr">ymym🎄</div>
+        <p class="hero-subtitle" dir="rtl">
+          17 يوم ب17 لعبة وريني شطارتك✨
+        </p>
+      </div>
+
+      <!-- 17-Day Super Mario Winter City Map -->
+      <div class="map-board city-map-board pixel-box">
+        <div class="map-board-header" dir="ltr">
+          <span>❄ WINTER CITY MAP (DEC 16 – JAN 1)</span>
+          <span class="map-legend">🚩 CLEARED • ▶ OPEN • 🔒 LOCKED</span>
+        </div>
+
+        <div id="city-map-canvas" class="city-map-canvas" dir="ltr">
+          <!-- Illustrated Winter City Scenery & Winding Road SVG -->
+          <svg class="city-road-svg" viewBox="0 0 600 1320" preserveAspectRatio="none" aria-hidden="true">
+            <!-- Winter River & Frozen Pond -->
+            <ellipse cx="470" cy="430" rx="110" ry="62" fill="#8CD3FF" stroke="#141414" stroke-width="4" />
+            <ellipse cx="455" cy="420" rx="70" ry="30" fill="#BFE8FF" opacity="0.7" />
+            <path d="M 0 855 Q 190 810, 320 875 T 600 845 L 600 915 Q 410 950, 290 915 T 0 905 Z" fill="#8CD3FF" stroke="#141414" stroke-width="4" />
+
+            <!-- Winding Mario City Road (Dark Outline + Snowy Cobblestone Fill + Dashed Center) -->
+            <path
+              class="city-road-outline"
+              d="M 150 65 C 440 65, 480 185, 300 225 C 120 265, 110 385, 300 425 C 490 465, 490 585, 300 625 C 110 665, 110 785, 300 835 C 490 885, 490 1005, 300 1060 C 160 1105, 220 1190, 300 1235"
+              fill="none"
+              stroke="#141414"
+              stroke-width="48"
+              stroke-linecap="round"
+            />
+            <path
+              class="city-road-fill"
+              d="M 150 65 C 440 65, 480 185, 300 225 C 120 265, 110 385, 300 425 C 490 465, 490 585, 300 625 C 110 665, 110 785, 300 835 C 490 885, 490 1005, 300 1060 C 160 1105, 220 1190, 300 1235"
+              fill="none"
+              stroke="#E7C888"
+              stroke-width="38"
+              stroke-linecap="round"
+            />
+            <path
+              d="M 150 65 C 440 65, 480 185, 300 225 C 120 265, 110 385, 300 425 C 490 465, 490 585, 300 625 C 110 665, 110 785, 300 835 C 490 885, 490 1005, 300 1060 C 160 1105, 220 1190, 300 1235"
+              fill="none"
+              stroke="#FFFDF7"
+              stroke-width="5"
+              stroke-dasharray="14 14"
+              stroke-linecap="round"
+            />
+          </svg>
+
+          <!-- City Districts & Cozy Pixel Landmarks -->
+          <div class="city-decor decor-1" aria-hidden="true">🎄🏠🎄</div>
+          <div class="city-decor decor-2" aria-hidden="true">⛄✨</div>
+          <div class="city-decor decor-3" aria-hidden="true">🏪🎄</div>
+          <div class="city-decor decor-4" aria-hidden="true">⛸️❄️</div>
+          <div class="city-decor decor-5" aria-hidden="true">🏡🌲🏡</div>
+          <div class="city-decor decor-6" aria-hidden="true">🎄🎁✨</div>
+          <div class="city-decor decor-7" aria-hidden="true">🌉❄️</div>
+          <div class="city-decor decor-8" aria-hidden="true">🌲🏠🌲</div>
+          <div class="city-decor decor-9" aria-hidden="true">🎅🛷✨</div>
+
+          <!-- 17 Interactive Road Nodes Injected Here -->
+          <div id="world-map-grid" class="city-nodes-layer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         ACTIVE DAY STAGE SCREEN (Mini-Games, Meme Cards, Boss Punch/Kiss, Finale)
+         ======================================================================== -->
+    <section id="stage-screen" class="stage-screen is-hidden">
+      <div class="stage-topbar" dir="ltr">
+        <button type="button" id="stage-back-map-btn" class="pixel-btn pixel-btn-gold btn-sm">
+          ◀ MAP
+        </button>
+        <div class="stage-indicator">
+          <span id="stage-day-badge" class="stage-day-badge">DAY 1 • DEC 16</span>
+          <span id="stage-step-label" class="stage-step-label">STAGE 1/4</span>
+        </div>
+      </div>
+
+      <!-- Dynamic Stage Body rendered by script.js -->
+      <div id="stage-body" class="stage-body"></div>
+    </section>
+  </main>
+
+  <!-- Toast Banner for Lock Notices & Celebrations -->
+  <div id="toast-banner" class="toast-banner is-hidden" dir="rtl" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
