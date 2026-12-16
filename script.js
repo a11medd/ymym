@@ -647,12 +647,13 @@
     resizeCanvases();
     window.addEventListener('resize', resizeCanvases);
 
-    flakes = Array.from({ length: 48 }, () => ({
+    const flakeCount = window.innerWidth < 720 ? 20 : 36;
+    flakes = Array.from({ length: flakeCount }, () => ({
       x: Math.random() * window.innerWidth,
       y: Math.random() * window.innerHeight,
       size: Math.random() < 0.5 ? 4 : 6,
-      vy: 0.6 + Math.random() * 1.1,
-      vx: (Math.random() - 0.5) * 0.5
+      vy: 0.7 + Math.random() * 1.1,
+      vx: (Math.random() - 0.5) * 0.45
     }));
     requestAnimationFrame(loopCanvases);
   }
@@ -683,17 +684,22 @@
     }
   }
 
-  function loopCanvases() {
+  let fxWasActive = false;
+  let lastSnowDraw = 0;
+
+  function loopCanvases(now) {
     const w = snowCanvas.width;
     const h = snowCanvas.height;
 
-    if (snowCtx) {
+    // Throttle background snow to ~30fps so mobile scrolling stays silky smooth
+    if (snowCtx && (!lastSnowDraw || now - lastSnowDraw >= 32)) {
+      lastSnowDraw = now;
       snowCtx.clearRect(0, 0, w, h);
       snowCtx.fillStyle = '#FFFDF7';
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
-        f.y += f.vy;
-        f.x += f.vx;
+        f.y += f.vy * 1.4;
+        f.x += f.vx * 1.4;
         if (f.y > h) { f.y = -8; f.x = Math.random() * w; }
         if (f.x < 0) f.x = w;
         if (f.x > w) f.x = 0;
@@ -701,23 +707,30 @@
       }
     }
 
+    // Only draw/clear fx-canvas while fireworks are actively animating
     if (fxCtx) {
-      fxCtx.clearRect(0, 0, w, h);
-      for (let i = fxParticles.length - 1; i >= 0; i--) {
-        const p = fxParticles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += p.g;
-        p.life -= 0.022;
-        if (p.life <= 0) {
-          fxParticles.splice(i, 1);
-          continue;
+      if (fxParticles.length > 0) {
+        fxWasActive = true;
+        fxCtx.clearRect(0, 0, w, h);
+        for (let i = fxParticles.length - 1; i >= 0; i--) {
+          const p = fxParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.g;
+          p.life -= 0.024;
+          if (p.life <= 0) {
+            fxParticles.splice(i, 1);
+            continue;
+          }
+          fxCtx.globalAlpha = p.life;
+          fxCtx.fillStyle = p.color;
+          fxCtx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
         }
-        fxCtx.globalAlpha = p.life;
-        fxCtx.fillStyle = p.color;
-        fxCtx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+        fxCtx.globalAlpha = 1;
+      } else if (fxWasActive) {
+        fxCtx.clearRect(0, 0, w, h);
+        fxWasActive = false;
       }
-      fxCtx.globalAlpha = 1;
     }
 
     requestAnimationFrame(loopCanvases);
@@ -1030,6 +1043,7 @@
           src="${card.img}"
           alt="${card.memeDesc || 'meme'}"
           class="meme-img"
+          decoding="async"
           onerror="this.parentElement.style.display='none';"
         />
       </div>
