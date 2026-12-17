@@ -274,7 +274,7 @@
         {
           id: 33, img: 'memes/meme-33.jpg',
           memeDesc: '',
-          text: 'كنت عايز بس اقولك خشخشخ😂❤️'
+          text: 'مبروك كسبتي معانا بوسة كبيرة من احححمد و متقوليش خشخش 😂❤️'
         }
       ]
     }
@@ -659,30 +659,30 @@
   }
 
   function resizeCanvases() {
-        const w = window.innerWidth;
-        const h = window.innerHeight;
-        snowCanvas.width = w;
-        snowCanvas.height = h;
-        fxCanvas.width = w;
-        fxCanvas.height = h;
-      }
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    snowCanvas.width = w;
+    snowCanvas.height = h;
+    fxCanvas.width = w;
+    fxCanvas.height = h;
+  }
 
   function spawnPixelFirework(x, y, count = 26) {
-        const colors = ['#E52521', '#FBD000', '#1B7A3D', '#FFFDF7', '#FF69B4'];
-        for (let i = 0; i < count; i++) {
-          const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
-          const sp = 3 + Math.random() * 6;
-          fxParticles.push({
-            x, y,
-            vx: Math.cos(a) * sp,
-            vy: Math.sin(a) * sp - 1.5,
-            g: 0.14,
-            size: 6 + Math.floor(Math.random() * 5),
-            color: colors[i % colors.length],
-            life: 1
-          });
-        }
-      }
+    const colors = ['#E52521', '#FBD000', '#1B7A3D', '#FFFDF7', '#FF69B4'];
+    for (let i = 0; i < count; i++) {
+      const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
+      const sp = 3 + Math.random() * 6;
+      fxParticles.push({
+        x, y,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp - 1.5,
+        g: 0.14,
+        size: 6 + Math.floor(Math.random() * 5),
+        color: colors[i % colors.length],
+        life: 1
+      });
+    }
+  }
 
   let fxWasActive = false;
   let lastSnowDraw = 0;
@@ -734,153 +734,153 @@
     requestAnimationFrame(loopCanvases);
   }
 
-              /* ========================================================================
-                 6. TOAST NOTIFICATIONS & SECRET ADMIN CHEAT (10 CLICKS ON YMYM LOGO)
-                 ======================================================================== */
-              let toastTimer = null;
-              function showToast(msg) {
-                const el = document.getElementById('toast-banner');
-                if (!el) return;
-                el.textContent = msg;
-                el.classList.remove('is-hidden');
-                clearTimeout(toastTimer);
-                toastTimer = setTimeout(() => el.classList.add('is-hidden'), 3200);
-              }
+  /* ========================================================================
+     6. TOAST NOTIFICATIONS & SECRET ADMIN CHEAT (10 CLICKS ON YMYM LOGO)
+     ======================================================================== */
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast-banner');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove('is-hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add('is-hidden'), 3200);
+  }
 
-              function bindSecretAdmin() {
-                const logoBtn = document.getElementById('hud-logo');
-                const panel = document.getElementById('admin-panel');
-                const closeBtn = document.getElementById('admin-close-btn');
-                const unlockBtn = document.getElementById('admin-unlock-btn');
-                const resetBtn = document.getElementById('admin-reset-btn');
-                const jumpGrid = document.getElementById('admin-jump-grid');
+  function bindSecretAdmin() {
+    const logoBtn = document.getElementById('hud-logo');
+    const panel = document.getElementById('admin-panel');
+    const closeBtn = document.getElementById('admin-close-btn');
+    const unlockBtn = document.getElementById('admin-unlock-btn');
+    const resetBtn = document.getElementById('admin-reset-btn');
+    const jumpGrid = document.getElementById('admin-jump-grid');
 
-                let clicks = 0;
-                let resetClickTimer = null;
+    let clicks = 0;
+    let resetClickTimer = null;
 
-                if (logoBtn) {
-                  logoBtn.addEventListener('click', () => {
-                    startMusicOnGesture();
-                    clicks++;
-                    clearTimeout(resetClickTimer);
-                    resetClickTimer = setTimeout(() => { clicks = 0; }, 2200);
+    if (logoBtn) {
+      logoBtn.addEventListener('click', () => {
+        startMusicOnGesture();
+        clicks++;
+        clearTimeout(resetClickTimer);
+        resetClickTimer = setTimeout(() => { clicks = 0; }, 2200);
 
-                    if (clicks >= 10) {
-                      clicks = 0;
-                      sfxStageClear();
-                      panel.classList.toggle('is-hidden');
-                    }
-                  });
-                }
+        if (clicks >= 10) {
+          clicks = 0;
+          sfxStageClear();
+          panel.classList.toggle('is-hidden');
+        }
+      });
+    }
 
-                if (closeBtn) {
-                  closeBtn.addEventListener('click', () => panel.classList.add('is-hidden'));
-                }
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => panel.classList.add('is-hidden'));
+    }
 
-                if (unlockBtn) {
-                  unlockBtn.addEventListener('click', () => {
-                    state.adminUnlockAll = !state.adminUnlockAll;
-                    unlockBtn.textContent = 'UNLOCK ALL 17 DAYS: ' + (state.adminUnlockAll ? 'ON' : 'OFF');
-                    sfxCoinJump();
-                    renderWorldMap();
-                  });
-                }
+    if (unlockBtn) {
+      unlockBtn.addEventListener('click', () => {
+        state.adminUnlockAll = !state.adminUnlockAll;
+        unlockBtn.textContent = 'UNLOCK ALL 17 DAYS: ' + (state.adminUnlockAll ? 'ON' : 'OFF');
+        sfxCoinJump();
+        renderWorldMap();
+      });
+    }
 
-                if (resetBtn) {
-                  resetBtn.addEventListener('click', () => {
-                    state.completedDays = [];
-                    state.coins = 0;
-                    saveState();
-                    renderWorldMap();
-                    showToast('تم إعادة ضبط التقدم بنجاح! 🔄');
-                  });
-                }
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        state.completedDays = [];
+        state.coins = 0;
+        saveState();
+        renderWorldMap();
+        showToast('تم إعادة ضبط التقدم بنجاح! 🔄');
+      });
+    }
 
-                if (jumpGrid) {
-                  jumpGrid.innerHTML = '';
-                  DAYS_DATA.forEach((d) => {
-                    const b = document.createElement('button');
-                    b.type = 'button';
-                    b.className = 'pixel-btn pixel-btn-gold btn-xs';
-                    b.textContent = 'D' + d.day;
-                    b.addEventListener('click', () => {
-                      startMusicOnGesture();
-                      sfxCoinJump();
-                      openDayStage(d.day);
-                    });
-                    jumpGrid.appendChild(b);
-                  });
-                }
-              }
+    if (jumpGrid) {
+      jumpGrid.innerHTML = '';
+      DAYS_DATA.forEach((d) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pixel-btn pixel-btn-gold btn-xs';
+        b.textContent = 'D' + d.day;
+        b.addEventListener('click', () => {
+          startMusicOnGesture();
+          sfxCoinJump();
+          openDayStage(d.day);
+        });
+        jumpGrid.appendChild(b);
+      });
+    }
+  }
 
-              /* ========================================================================
-                 7. WORLD MAP RENDERING (17 NODES)
-                 ======================================================================== */
-              const worldMapScreen = document.getElementById('world-map-screen');
-              const stageScreen = document.getElementById('stage-screen');
-              const stageBody = document.getElementById('stage-body');
-              const stageDayBadge = document.getElementById('stage-day-badge');
-              const stageStepLabel = document.getElementById('stage-step-label');
+  /* ========================================================================
+     7. WORLD MAP RENDERING (17 NODES)
+     ======================================================================== */
+  const worldMapScreen = document.getElementById('world-map-screen');
+  const stageScreen = document.getElementById('stage-screen');
+  const stageBody = document.getElementById('stage-body');
+  const stageDayBadge = document.getElementById('stage-day-badge');
+  const stageStepLabel = document.getElementById('stage-step-label');
 
-              let activeCleanups = [];
-              function registerCleanup(fn) {
-                activeCleanups.push(fn);
-              }
-              function runCleanups() {
-                activeCleanups.forEach((fn) => {
-                  try { fn(); } catch (_e) { }
-                });
-                activeCleanups = [];
-              }
+  let activeCleanups = [];
+  function registerCleanup(fn) {
+    activeCleanups.push(fn);
+  }
+  function runCleanups() {
+    activeCleanups.forEach((fn) => {
+      try { fn(); } catch (_e) { }
+    });
+    activeCleanups = [];
+  }
 
-              // 17 Winding Winter City Road Coordinates (x%, y%) matching the SVG S-curve road
-              const CITY_NODE_POSITIONS = [
-                [25, 5],   // Day 1 (Dec 16) - Town Gate
-                [62, 10],  // Day 2
-                [76, 15],  // Day 3
-                [45, 20],  // Day 4
-                [24, 25],  // Day 5
-                [32, 31],  // Day 6
-                [62, 36],  // Day 7
-                [78, 42],  // Day 8
-                [52, 47],  // Day 9
-                [24, 52],  // Day 10 (Dec 25 - Christmas Plaza)
-                [26, 58],  // Day 11
-                [54, 63],  // Day 12
-                [76, 69],  // Day 13
-                [68, 75],  // Day 14
-                [34, 80],  // Day 15
-                [50, 85],  // Day 16 (Dec 31)
-                [50, 93.5] // Day 17 (Jan 1 - Grand 2027 Castle with NYE Countdown)
-              ];
+  // 17 Winding Winter City Road Coordinates (x%, y%) matching the SVG S-curve road
+  const CITY_NODE_POSITIONS = [
+    [25, 5],   // Day 1 (Dec 16) - Town Gate
+    [62, 10],  // Day 2
+    [76, 15],  // Day 3
+    [45, 20],  // Day 4
+    [24, 25],  // Day 5
+    [32, 31],  // Day 6
+    [62, 36],  // Day 7
+    [78, 42],  // Day 8
+    [52, 47],  // Day 9
+    [24, 52],  // Day 10 (Dec 25 - Christmas Plaza)
+    [26, 58],  // Day 11
+    [54, 63],  // Day 12
+    [76, 69],  // Day 13
+    [68, 75],  // Day 14
+    [34, 80],  // Day 15
+    [50, 85],  // Day 16 (Dec 31)
+    [50, 93.5] // Day 17 (Jan 1 - Grand 2027 Castle with NYE Countdown)
+  ];
 
-              function renderWorldMap() {
-                const grid = document.getElementById('world-map-grid');
-                if (!grid) return;
-                grid.innerHTML = '';
+  function renderWorldMap() {
+    const grid = document.getElementById('world-map-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
 
-                DAYS_DATA.forEach((d, idx) => {
-                  const unlocked = isDayUnlocked(d);
-                  const cleared = state.completedDays.includes(d.day);
-                  const [px, py] = CITY_NODE_POSITIONS[idx] || [50, 50];
+    DAYS_DATA.forEach((d, idx) => {
+      const unlocked = isDayUnlocked(d);
+      const cleared = state.completedDays.includes(d.day);
+      const [px, py] = CITY_NODE_POSITIONS[idx] || [50, 50];
 
-                  const node = document.createElement('button');
-                  node.type = 'button';
-                  node.style.left = px + '%';
-                  node.style.top = py + '%';
-                  node.className =
-                    'map-node ' +
-                    (d.isFinale ? 'node-finale ' : '') +
-                    (cleared ? 'node-cleared' : unlocked ? 'node-unlocked' : 'node-locked');
+      const node = document.createElement('button');
+      node.type = 'button';
+      node.style.left = px + '%';
+      node.style.top = py + '%';
+      node.className =
+        'map-node ' +
+        (d.isFinale ? 'node-finale ' : '') +
+        (cleared ? 'node-cleared' : unlocked ? 'node-unlocked' : 'node-locked');
 
-                  const statusText = cleared
-                    ? '🚩 REPLAY'
-                    : unlocked
-                      ? (d.isFinale ? '🏰 ENTER CASTLE ▶' : '▶ PLAY')
-                      : '🔒 LOCKED';
+      const statusText = cleared
+        ? '🚩 REPLAY'
+        : unlocked
+          ? (d.isFinale ? '🏰 ENTER CASTLE ▶' : '▶ PLAY')
+          : '🔒 LOCKED';
 
-                  if (d.isFinale) {
-                    node.innerHTML = `
+      if (d.isFinale) {
+        node.innerHTML = `
           <span class="node-finale-title">🏰 DAY 17 • JAN 1 FINAL CASTLE 🎆</span>
           ${!unlocked ? `
             <span class="node-nye-notice" dir="rtl">🔒 مقفولة بأمر بابا نويل! هتفتح يوم 1/1 الساعة 12:00 منتصف الليل</span>
@@ -896,146 +896,146 @@
           ` : ''}
           <span class="node-status">${statusText}</span>
         `;
-                  } else {
-                    node.innerHTML = `
+      } else {
+        node.innerHTML = `
           <span class="node-day-num">STAGE ${d.day}</span>
           <span class="node-date">${d.label}</span>
           <span class="node-status">${statusText}</span>
         `;
-                  }
+      }
 
-                  node.addEventListener('click', () => {
-                    startMusicOnGesture();
-                    if (!unlocked) {
-                      sfxPunch();
-                      if (d.isFinale) {
-                        showToast('🔒 مرحلة السنة الجديدة مقفولة بأمر بابا نويل! هتفتح تلقائياً يوم 1/1 الساعة 12:00 منتصف الليل');
-                      } else {
-                        showToast(`🔒 المرحلة دي هتفتح يوم ${d.label} الساعة 12:00 بالليل بتوقيت القاهرة!`);
-                      }
-                      return;
-                    }
-                    sfxCoinJump();
-                    openDayStage(d.day);
-                  });
+      node.addEventListener('click', () => {
+        startMusicOnGesture();
+        if (!unlocked) {
+          sfxPunch();
+          if (d.isFinale) {
+            showToast('🔒 مرحلة السنة الجديدة مقفولة بأمر بابا نويل! هتفتح تلقائياً يوم 1/1 الساعة 12:00 منتصف الليل');
+          } else {
+            showToast(`🔒 المرحلة دي هتفتح يوم ${d.label} الساعة 12:00 بالليل بتوقيت القاهرة!`);
+          }
+          return;
+        }
+        sfxCoinJump();
+        openDayStage(d.day);
+      });
 
-                  grid.appendChild(node);
-                });
+      grid.appendChild(node);
+    });
 
-                tickClockAndCountdown();
-              }
+    tickClockAndCountdown();
+  }
 
-              function showWorldMap() {
-                runCleanups();
-                stageScreen.classList.add('is-hidden');
-                worldMapScreen.classList.remove('is-hidden');
-                renderWorldMap();
-                window.scrollTo({ top: 0, behavior: 'instant' });
-              }
+  function showWorldMap() {
+    runCleanups();
+    stageScreen.classList.add('is-hidden');
+    worldMapScreen.classList.remove('is-hidden');
+    renderWorldMap();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
 
-              /* ========================================================================
-                 8. STAGE ORCHESTRATOR (DAYS 1–16 vs DAY 17 GRAND FINALE)
-                 ======================================================================== */
-              function openDayStage(dayNum) {
-                const dayObj = DAYS_DATA.find((x) => x.day === dayNum);
-                if (!dayObj) return;
+  /* ========================================================================
+     8. STAGE ORCHESTRATOR (DAYS 1–16 vs DAY 17 GRAND FINALE)
+     ======================================================================== */
+  function openDayStage(dayNum) {
+    const dayObj = DAYS_DATA.find((x) => x.day === dayNum);
+    if (!dayObj) return;
 
-                runCleanups();
-                worldMapScreen.classList.add('is-hidden');
-                stageScreen.classList.remove('is-hidden');
-                stageDayBadge.textContent = `DAY ${dayObj.day} • ${dayObj.label}`;
-                window.scrollTo({ top: 0, behavior: 'instant' });
+    runCleanups();
+    worldMapScreen.classList.add('is-hidden');
+    stageScreen.classList.remove('is-hidden');
+    stageDayBadge.textContent = `DAY ${dayObj.day} • ${dayObj.label}`;
+    window.scrollTo({ top: 0, behavior: 'instant' });
 
-                if (dayObj.isFinale) {
-                  runDay17Finale(dayObj);
-                } else {
-                  runRegularDay(dayObj);
-                }
-              }
+    if (dayObj.isFinale) {
+      runDay17Finale(dayObj);
+    } else {
+      runRegularDay(dayObj);
+    }
+  }
 
-              // Regular Day Flow (Days 1–16):
-              // Mini-Game 1 -> Card A -> Mini-Game 2 -> Card B -> 100 Punches -> 100 Kisses -> Clear!
-              function runRegularDay(dayObj) {
-                const step1 = () => {
-                  stageStepLabel.textContent = 'MINI-GAME 1';
-                  renderMiniGame(dayObj.games[0], () => {
-                    addCoins(15);
-                    sfxStageClear();
-                    stepCardA();
-                  });
-                };
+  // Regular Day Flow (Days 1–16):
+  // Mini-Game 1 -> Card A -> Mini-Game 2 -> Card B -> 100 Punches -> 100 Kisses -> Clear!
+  function runRegularDay(dayObj) {
+    const step1 = () => {
+      stageStepLabel.textContent = 'MINI-GAME 1';
+      renderMiniGame(dayObj.games[0], () => {
+        addCoins(15);
+        sfxStageClear();
+        stepCardA();
+      });
+    };
 
-                const stepCardA = () => {
-                  stageStepLabel.textContent = `CARD ${dayObj.cards[0].id}`;
-                  renderMemeCard(dayObj.cards[0], 'NEXT MINI-GAME ▶', () => {
-                    sfxCoinJump();
-                    step2();
-                  });
-                };
+    const stepCardA = () => {
+      stageStepLabel.textContent = `CARD ${dayObj.cards[0].id}`;
+      renderMemeCard(dayObj.cards[0], 'NEXT MINI-GAME ▶', () => {
+        sfxCoinJump();
+        step2();
+      });
+    };
 
-                const step2 = () => {
-                  stageStepLabel.textContent = 'MINI-GAME 2';
-                  renderMiniGame(dayObj.games[1], () => {
-                    addCoins(15);
-                    sfxStageClear();
-                    stepCardB();
-                  });
-                };
+    const step2 = () => {
+      stageStepLabel.textContent = 'MINI-GAME 2';
+      renderMiniGame(dayObj.games[1], () => {
+        addCoins(15);
+        sfxStageClear();
+        stepCardB();
+      });
+    };
 
-                const stepCardB = () => {
-                  stageStepLabel.textContent = `CARD ${dayObj.cards[1].id}`;
-                  renderMemeCard(dayObj.cards[1], 'DAILY BOSS ▶', () => {
-                    sfxCoinJump();
-                    stepPunch();
-                  });
-                };
+    const stepCardB = () => {
+      stageStepLabel.textContent = `CARD ${dayObj.cards[1].id}`;
+      renderMemeCard(dayObj.cards[1], 'DAILY BOSS ▶', () => {
+        sfxCoinJump();
+        stepPunch();
+      });
+    };
 
-                const stepPunch = () => {
-                  stageStepLabel.textContent = 'BOSS: 10 PUNCHES';
-                  renderBossPunch(() => {
-                    sfxStageClear();
-                    stepKiss();
-                  });
-                };
+    const stepPunch = () => {
+      stageStepLabel.textContent = 'BOSS: 10 PUNCHES';
+      renderBossPunch(() => {
+        sfxStageClear();
+        stepKiss();
+      });
+    };
 
-                const stepKiss = () => {
-                  stageStepLabel.textContent = 'FINALE: 10 KISSES';
-                  renderBossKiss(dayObj.day, () => {
-                    markDayCompleted(dayObj.day);
-                    sfxStageClear();
-                    spawnPixelFirework(window.innerWidth / 2, window.innerHeight / 3, 42);
-                    renderDayCompleteCard(dayObj);
-                  });
-                };
+    const stepKiss = () => {
+      stageStepLabel.textContent = 'FINALE: 10 KISSES';
+      renderBossKiss(dayObj.day, () => {
+        markDayCompleted(dayObj.day);
+        sfxStageClear();
+        spawnPixelFirework(window.innerWidth / 2, window.innerHeight / 3, 42);
+        renderDayCompleteCard(dayObj);
+      });
+    };
 
-                step1();
-              }
+    step1();
+  }
 
-              // Day 17 (Jan 1) Grand Finale Flow:
-              // 10 Punches -> 10 Kisses -> Mario Flagpole Jump -> Final Card + Santa Laugh + VIP 2027 Pass
-              function runDay17Finale(dayObj) {
-                stageStepLabel.textContent = 'FINAL BOSS: 10 PUNCHES';
-                renderBossPunch(() => {
-                  sfxStageClear();
-                  stageStepLabel.textContent = 'FINAL LOVE: 10 KISSES';
-                  renderBossKiss(17, () => {
-                    sfxStageClear();
-                    stageStepLabel.textContent = 'FLAGPOLE JUMP!';
-                    renderMiniGame('flagpole', () => {
-                      markDayCompleted(17);
-                      stageStepLabel.textContent = '★ 2027 GRAND FINALE ★';
-                      renderGrandFinaleCard(dayObj.cards[0]);
-                    });
-                  });
-                });
-              }
+  // Day 17 (Jan 1) Grand Finale Flow:
+  // 10 Punches -> 10 Kisses -> Mario Flagpole Jump -> Final Card + Santa Laugh + VIP 2027 Pass
+  function runDay17Finale(dayObj) {
+    stageStepLabel.textContent = 'FINAL BOSS: 10 PUNCHES';
+    renderBossPunch(() => {
+      sfxStageClear();
+      stageStepLabel.textContent = 'FINAL LOVE: 10 KISSES';
+      renderBossKiss(17, () => {
+        sfxStageClear();
+        stageStepLabel.textContent = 'FLAGPOLE JUMP!';
+        renderMiniGame('flagpole', () => {
+          markDayCompleted(17);
+          stageStepLabel.textContent = '★ 2027 GRAND FINALE ★';
+          renderGrandFinaleCard(dayObj.cards[0]);
+        });
+      });
+    });
+  }
 
-              /* ========================================================================
-                 9. MEME CARD & BOSS PUNCH / KISS RENDERERS (NO TYPEWRITER!)
-                 ======================================================================== */
-              function buildMemeFrameHtml(card) {
-                if (!card.img) return '';
-                return `
+  /* ========================================================================
+     9. MEME CARD & BOSS PUNCH / KISS RENDERERS (NO TYPEWRITER!)
+     ======================================================================== */
+  function buildMemeFrameHtml(card) {
+    if (!card.img) return '';
+    return `
       <div class="meme-frame">
         <img
           src="${card.img}"
@@ -1046,11 +1046,11 @@
         />
       </div>
     `;
-              }
+  }
 
-              function renderMemeCard(card, btnLabel, onNext) {
-                runCleanups();
-                stageBody.innerHTML = `
+  function renderMemeCard(card, btnLabel, onNext) {
+    runCleanups();
+    stageBody.innerHTML = `
       <article class="story-card">
         <span class="card-badge" dir="ltr">★ CARD #${card.id} UNLOCKED ★</span>
         ${buildMemeFrameHtml(card)}
@@ -1060,12 +1060,12 @@
         </button>
       </article>
     `;
-                document.getElementById('card-next-btn').addEventListener('click', onNext);
-              }
+    document.getElementById('card-next-btn').addEventListener('click', onNext);
+  }
 
-              function renderDayCompleteCard(dayObj) {
-                runCleanups();
-                stageBody.innerHTML = `
+  function renderDayCompleteCard(dayObj) {
+    runCleanups();
+    stageBody.innerHTML = `
       <article class="story-card">
         <span class="card-badge" dir="ltr">🚩 STAGE ${dayObj.day} CLEAR! 🚩</span>
         <div class="card-arabic-text" dir="rtl">
@@ -1076,19 +1076,19 @@
         </button>
       </article>
     `;
-                document.getElementById('back-to-map-clear').addEventListener('click', () => {
-                  sfxCoinJump();
-                  showWorldMap();
-                });
-              }
+    document.getElementById('back-to-map-clear').addEventListener('click', () => {
+      sfxCoinJump();
+      showWorldMap();
+    });
+  }
 
-              // Mandatory Daily Finale Step 3A: 10 Punches Boss HP Bar
-              function renderBossPunch(onComplete) {
-                runCleanups();
-                const TARGET = 10;
-                let count = 0;
+  // Mandatory Daily Finale Step 3A: 10 Punches Boss HP Bar
+  function renderBossPunch(onComplete) {
+    runCleanups();
+    const TARGET = 10;
+    let count = 0;
 
-                stageBody.innerHTML = `
+    stageBody.innerHTML = `
       <div id="boss-punch-box" class="boss-card pixel-box box-red">
         <div class="boss-header" dir="ltr">🥊 BOSS BATTLE • PUNCH 10 TIMES!</div>
         <p class="boss-text" dir="rtl">${PUNCH_TEXT}</p>
@@ -1116,55 +1116,55 @@
       </div>
     `;
 
-                const box = document.getElementById('boss-punch-box');
-                const btn = document.getElementById('boss-punch-btn');
-                const hpFill = document.getElementById('punch-hp-fill');
-                const hpTxt = document.getElementById('punch-hp-txt');
-                const countDisp = document.getElementById('punch-count-display');
-                const popHost = document.getElementById('punch-popups');
+    const box = document.getElementById('boss-punch-box');
+    const btn = document.getElementById('boss-punch-btn');
+    const hpFill = document.getElementById('punch-hp-fill');
+    const hpTxt = document.getElementById('punch-hp-txt');
+    const countDisp = document.getElementById('punch-count-display');
+    const popHost = document.getElementById('punch-popups');
 
-                document.getElementById('punch-skip-btn').addEventListener('click', () => {
-                  sfxCoinJump();
-                  onComplete();
-                });
+    document.getElementById('punch-skip-btn').addEventListener('click', () => {
+      sfxCoinJump();
+      onComplete();
+    });
 
-                btn.addEventListener('click', () => {
-                  if (count >= TARGET) return;
-                  count++;
-                  sfxPunch();
+    btn.addEventListener('click', () => {
+      if (count >= TARGET) return;
+      count++;
+      sfxPunch();
 
-                  const remaining = TARGET - count;
-                  hpFill.style.width = `${(remaining / TARGET) * 100}%`;
-                  hpTxt.textContent = `${remaining} / ${TARGET}`;
-                  countDisp.textContent = `${count} / ${TARGET}`;
+      const remaining = TARGET - count;
+      hpFill.style.width = `${(remaining / TARGET) * 100}%`;
+      hpTxt.textContent = `${remaining} / ${TARGET}`;
+      countDisp.textContent = `${count} / ${TARGET}`;
 
-                  box.classList.remove('is-shaken');
-                  void box.offsetWidth;
-                  box.classList.add('is-shaken');
+      box.classList.remove('is-shaken');
+      void box.offsetWidth;
+      box.classList.add('is-shaken');
 
-                  const pop = document.createElement('span');
-                  pop.className = 'boss-popup-txt';
-                  pop.textContent = 'موجعتنيش';
-                  pop.style.marginLeft = `${(Math.random() - 0.5) * 44}px`;
-                  popHost.appendChild(pop);
-                  setTimeout(() => pop.remove(), 560);
+      const pop = document.createElement('span');
+      pop.className = 'boss-popup-txt';
+      pop.textContent = 'موجعتنيش';
+      pop.style.marginLeft = `${(Math.random() - 0.5) * 44}px`;
+      popHost.appendChild(pop);
+      setTimeout(() => pop.remove(), 560);
 
-                  if (count >= TARGET) {
-                    addCoins(25);
-                    spawnPixelFirework(window.innerWidth / 2, window.innerHeight / 2, 32);
-                    setTimeout(onComplete, 350);
-                  }
-                });
-              }
+      if (count >= TARGET) {
+        addCoins(25);
+        spawnPixelFirework(window.innerWidth / 2, window.innerHeight / 2, 32);
+        setTimeout(onComplete, 350);
+      }
+    });
+  }
 
-              // Mandatory Daily Finale Step 3B: 10 Kisses Love Meter Bar
-              function renderBossKiss(dayNum, onComplete) {
-                runCleanups();
-                const TARGET = 10;
-                let count = 0;
-                let textIdx = dayNum % 2;
+  // Mandatory Daily Finale Step 3B: 10 Kisses Love Meter Bar
+  function renderBossKiss(dayNum, onComplete) {
+    runCleanups();
+    const TARGET = 10;
+    let count = 0;
+    let textIdx = dayNum % 2;
 
-                stageBody.innerHTML = `
+    stageBody.innerHTML = `
       <div id="boss-kiss-box" class="boss-card pixel-box box-green">
         <div class="boss-header" dir="ltr">💋 LOVE METER • KISS 10 TIMES!</div>
         <p id="kiss-prompt-text" class="boss-text" dir="rtl">${KISS_TEXTS[textIdx]}</p>
@@ -1192,66 +1192,66 @@
       </div>
     `;
 
-                const box = document.getElementById('boss-kiss-box');
-                const btn = document.getElementById('boss-kiss-btn');
-                const fill = document.getElementById('kiss-meter-fill');
-                const pctTxt = document.getElementById('kiss-pct-txt');
-                const countDisp = document.getElementById('kiss-count-display');
-                const promptEl = document.getElementById('kiss-prompt-text');
-                const popHost = document.getElementById('kiss-popups');
+    const box = document.getElementById('boss-kiss-box');
+    const btn = document.getElementById('boss-kiss-btn');
+    const fill = document.getElementById('kiss-meter-fill');
+    const pctTxt = document.getElementById('kiss-pct-txt');
+    const countDisp = document.getElementById('kiss-count-display');
+    const promptEl = document.getElementById('kiss-prompt-text');
+    const popHost = document.getElementById('kiss-popups');
 
-                document.getElementById('kiss-skip-btn').addEventListener('click', () => {
-                  sfxCoinJump();
-                  onComplete();
-                });
+    document.getElementById('kiss-skip-btn').addEventListener('click', () => {
+      sfxCoinJump();
+      onComplete();
+    });
 
-                btn.addEventListener('click', () => {
-                  if (count >= TARGET) return;
-                  count++;
-                  if (count % 4 === 1 || count === TARGET) sfxKiss1Up();
-                  else playTone(1174.66, 0, 0.06, 'square', 0.08);
+    btn.addEventListener('click', () => {
+      if (count >= TARGET) return;
+      count++;
+      if (count % 4 === 1 || count === TARGET) sfxKiss1Up();
+      else playTone(1174.66, 0, 0.06, 'square', 0.08);
 
-                  const pct = Math.round((count / TARGET) * 100);
-                  fill.style.width = `${pct}%`;
-                  pctTxt.textContent = `${pct}%`;
-                  countDisp.textContent = `${count} / ${TARGET}`;
+      const pct = Math.round((count / TARGET) * 100);
+      fill.style.width = `${pct}%`;
+      pctTxt.textContent = `${pct}%`;
+      countDisp.textContent = `${count} / ${TARGET}`;
 
-                  box.classList.remove('is-flutter');
-                  void box.offsetWidth;
-                  box.classList.add('is-flutter');
+      box.classList.remove('is-flutter');
+      void box.offsetWidth;
+      box.classList.add('is-flutter');
 
-                  const pop = document.createElement('span');
-                  pop.className = 'boss-popup-txt';
-                  pop.textContent = 'امواه';
-                  pop.style.marginLeft = `${(Math.random() - 0.5) * 44}px`;
-                  popHost.appendChild(pop);
-                  setTimeout(() => pop.remove(), 560);
+      const pop = document.createElement('span');
+      pop.className = 'boss-popup-txt';
+      pop.textContent = 'امواه';
+      pop.style.marginLeft = `${(Math.random() - 0.5) * 44}px`;
+      popHost.appendChild(pop);
+      setTimeout(() => pop.remove(), 560);
 
-                  if (count >= TARGET) {
-                    addCoins(25);
-                    spawnPixelFirework(window.innerWidth / 2, window.innerHeight / 2, 36);
-                    setTimeout(onComplete, 350);
-                  }
-                });
-              }
+      if (count >= TARGET) {
+        addCoins(25);
+        spawnPixelFirework(window.innerWidth / 2, window.innerHeight / 2, 36);
+        setTimeout(onComplete, 350);
+      }
+    });
+  }
 
-              // Day 17 Grand Finale Card + 8-Bit Santa Laugh + Fireworks + Downloadable VIP 2027 Pass
-              function renderGrandFinaleCard(card) {
-                runCleanups();
-                sfxSantaLaugh();
+  // Day 17 Grand Finale Card + 8-Bit Santa Laugh + Fireworks + Downloadable VIP 2027 Pass
+  function renderGrandFinaleCard(card) {
+    runCleanups();
+    sfxSantaLaugh();
 
-                // Launch celebratory pixel fireworks sequence
-                const fwInterval = setInterval(() => {
-                  spawnPixelFirework(
-                    80 + Math.random() * (window.innerWidth - 160),
-                    80 + Math.random() * (window.innerHeight * 0.55),
-                    34
-                  );
-                }, 650);
-                registerCleanup(() => clearInterval(fwInterval));
-                setTimeout(() => clearInterval(fwInterval), 7000);
+    // Launch celebratory pixel fireworks sequence
+    const fwInterval = setInterval(() => {
+      spawnPixelFirework(
+        80 + Math.random() * (window.innerWidth - 160),
+        80 + Math.random() * (window.innerHeight * 0.55),
+        34
+      );
+    }, 650);
+    registerCleanup(() => clearInterval(fwInterval));
+    setTimeout(() => clearInterval(fwInterval), 7000);
 
-                stageBody.innerHTML = `
+    stageBody.innerHTML = `
       <article class="story-card">
         <span class="card-badge" dir="ltr">🎅 HAPPY NEW YEAR 2027! 🎆</span>
         ${buildMemeFrameHtml(card)}
@@ -1277,89 +1277,90 @@
       </article>
     `;
 
-                document.getElementById('download-vip-btn').addEventListener('click', () => {
-                  sfxCoinJump();
-                  downloadVipPassPng();
-                });
-                document.getElementById('finale-map-btn').addEventListener('click', () => {
-                  sfxCoinJump();
-                  showWorldMap();
-                });
-              }
+    document.getElementById('download-vip-btn').addEventListener('click', () => {
+      sfxCoinJump();
+      downloadVipPassPng();
+    });
+    document.getElementById('finale-map-btn').addEventListener('click', () => {
+      sfxCoinJump();
+      showWorldMap();
+    });
+  }
 
-              function downloadVipPassPng() {
-                const c = document.createElement('canvas');
-                c.width = 760;
-                c.height = 420;
-                const ctx = c.getContext('2d');
+  function downloadVipPassPng() {
+    const c = document.createElement('canvas');
+    c.width = 760;
+    c.height = 420;
+    const ctx = c.getContext('2d');
 
-                ctx.fillStyle = '#FBD000';
-                ctx.fillRect(0, 0, c.width, c.height);
-                ctx.strokeStyle = '#141414';
-                ctx.lineWidth = 14;
-                ctx.strokeRect(7, 7, c.width - 14, c.height - 14);
+    ctx.fillStyle = '#FBD000';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.strokeStyle = '#141414';
+    ctx.lineWidth = 14;
+    ctx.strokeRect(7, 7, c.width - 14, c.height - 14);
 
-                ctx.fillStyle = '#E52521';
-                ctx.fillRect(36, 32, c.width - 72, 70);
-                ctx.strokeStyle = '#141414';
-                ctx.lineWidth = 6;
-                ctx.strokeRect(36, 32, c.width - 72, 70);
+    ctx.fillStyle = '#E52521';
+    ctx.fillRect(36, 32, c.width - 72, 70);
+    ctx.strokeStyle = '#141414';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(36, 32, c.width - 72, 70);
 
-                ctx.fillStyle = '#FFFDF7';
-                ctx.font = 'bold 26px monospace';
-                ctx.textAlign = 'center';
-                ctx.fillText('★ 2027 VIP CHRISTMAS PASS ★', c.width / 2, 76);
+    ctx.fillStyle = '#FFFDF7';
+    ctx.font = 'bold 26px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('★ 2027 VIP CHRISTMAS PASS ★', c.width / 2, 76);
 
-                ctx.fillStyle = '#141414';
-                ctx.font = 'bold 38px sans-serif';
-                ctx.fillText('ymym — نن عين احمد', c.width / 2, 172);
+    ctx.fillStyle = '#141414';
+    ctx.font = 'bold 38px sans-serif';
+    ctx.fillText('ymym — نن عين احمد', c.width / 2, 172);
 
-                ctx.fillStyle = '#1B7A3D';
-                ctx.font = 'bold 22px monospace';
-                ctx.fillText('WORLD 12-25 GRAND CHAMPION • 17/17', c.width / 2, 232);
+    ctx.fillStyle = '#1B7A3D';
+    ctx.font = 'bold 22px monospace';
+    ctx.fillText('WORLD 12-25 GRAND CHAMPION • 17/17', c.width / 2, 232);
 
-                ctx.fillStyle = '#141414';
-                ctx.font = 'bold 26px sans-serif';
-                ctx.fillText('كنت عايز بس اقولك خشخشخ 😂❤️', c.width / 2, 294);
+    ctx.fillStyle = '#141414';
+    ctx.font = 'bold 26px sans-serif';
+    ctx.fillText('مبروك كسبتي معانا بوسة كبيرة من احححمد و متقوليش خشخش', c.width / 2, 294, c.width - 100);
+    ctx.fillText('مبروك كسبتي معانا بوسة كبيرة من احححمد و متقوليش خشخش 😂❤️', c.width / 2, 294, c.width - 100);
 
-                ctx.fillStyle = '#E52521';
-                ctx.font = 'bold 24px sans-serif';
-                ctx.fillText('With love, your احححمدد', c.width / 2, 358);
+    ctx.fillStyle = '#E52521';
+    ctx.font = 'bold 24px sans-serif';
+    ctx.fillText('With love, your احححمدد', c.width / 2, 358);
 
-                const a = document.createElement('a');
-                a.download = 'ymym-2027-vip-christmas-pass.png';
-                a.href = c.toDataURL('image/png');
-                a.click();
-              }
+    const a = document.createElement('a');
+    a.download = 'ymym-2027-vip-christmas-pass.png';
+    a.href = c.toDataURL('image/png');
+    a.click();
+  }
 
-              /* ========================================================================
-                 10. MINI-GAMES ENGINE (14+ DISTINCT 10–15s RETRO ARCADE GAMES)
-                 ======================================================================== */
-              function renderMiniGame(gameType, onWin) {
-                runCleanups();
-                const map = {
-                  scratch: gameScratchSnow,
-                  mystery: gameMysteryBlock,
-                  sliding: gameSlidingPuzzle,
-                  rotate: gameRotateTiles,
-                  memory: gameMemoryMatch,
-                  catchCoins: gameCatchCoins,
-                  mushroom: gameRunningMushroom,
-                  treeLights: gameTreeLights,
-                  balloons: gamePopBalloons,
-                  pipe: gameConnectPipe,
-                  unwrap: gameUnwrapGift,
-                  whack: gameSnowmanWhack,
-                  shell: gameSantaShell,
-                  dodge: gameDodgeCollect,
-                  flagpole: gameFlagpoleJump
-                };
-                const runner = map[gameType] || gameMysteryBlock;
-                runner(onWin);
-              }
+  /* ========================================================================
+     10. MINI-GAMES ENGINE (14+ DISTINCT 10–15s RETRO ARCADE GAMES)
+     ======================================================================== */
+  function renderMiniGame(gameType, onWin) {
+    runCleanups();
+    const map = {
+      scratch: gameScratchSnow,
+      mystery: gameMysteryBlock,
+      sliding: gameSlidingPuzzle,
+      rotate: gameRotateTiles,
+      memory: gameMemoryMatch,
+      catchCoins: gameCatchCoins,
+      mushroom: gameRunningMushroom,
+      treeLights: gameTreeLights,
+      balloons: gamePopBalloons,
+      pipe: gameConnectPipe,
+      unwrap: gameUnwrapGift,
+      whack: gameSnowmanWhack,
+      shell: gameSantaShell,
+      dodge: gameDodgeCollect,
+      flagpole: gameFlagpoleJump
+    };
+    const runner = map[gameType] || gameMysteryBlock;
+    runner(onWin);
+  }
 
-              function createGameShell(title, instructionAr, initialStatus, onWin) {
-                stageBody.innerHTML = `
+  function createGameShell(title, instructionAr, initialStatus, onWin) {
+    stageBody.innerHTML = `
       <div class="minigame-card">
         <h3 class="mg-title" dir="ltr">${title}</h3>
         <p class="mg-instruction" dir="rtl">${instructionAr}</p>
@@ -1370,26 +1371,26 @@
         </div>
       </div>
     `;
-                document.getElementById('mg-skip-btn').addEventListener('click', () => {
-                  sfxCoinJump();
-                  onWin();
-                });
-                return {
-                  content: document.getElementById('mg-content'),
-                  status: document.getElementById('mg-status')
-                };
-              }
+    document.getElementById('mg-skip-btn').addEventListener('click', () => {
+      sfxCoinJump();
+      onWin();
+    });
+    return {
+      content: document.getElementById('mg-content'),
+      status: document.getElementById('mg-status')
+    };
+  }
 
-              /* 1. DAY 1 GAME 1: Scratch the Snow */
-              function gameScratchSnow(onWin) {
-                const { content, status } = createGameShell(
-                  '❄ SCRATCH THE SNOW ❄',
-                  'امسحي التلج بصباعك او بالماوس عشان تكشفي الكارت!',
-                  'SCRATCHED: 0%',
-                  onWin
-                );
+  /* 1. DAY 1 GAME 1: Scratch the Snow */
+  function gameScratchSnow(onWin) {
+    const { content, status } = createGameShell(
+      '❄ SCRATCH THE SNOW ❄',
+      'امسحي التلج بصباعك او بالماوس عشان تكشفي الكارت!',
+      'SCRATCHED: 0%',
+      onWin
+    );
 
-                content.innerHTML = `
+    content.innerHTML = `
       <div class="scratch-wrap">
         <div class="scratch-under" dir="ltr">
           <span style="font-size:2.4rem;">🎁</span>
@@ -1399,690 +1400,690 @@
       </div>
     `;
 
-                const c = document.getElementById('scratch-c');
-                const ctx = c.getContext('2d');
-                ctx.fillStyle = '#E2EEFF';
-                ctx.fillRect(0, 0, 280, 180);
-                ctx.fillStyle = '#5C94FC';
-                ctx.font = 'bold 14px "Press Start 2P", monospace';
-                ctx.textAlign = 'center';
-                ctx.fillText('❄ SCRATCH ME ❄', 140, 96);
+    const c = document.getElementById('scratch-c');
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#E2EEFF';
+    ctx.fillRect(0, 0, 280, 180);
+    ctx.fillStyle = '#5C94FC';
+    ctx.font = 'bold 14px "Press Start 2P", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('❄ SCRATCH ME ❄', 140, 96);
 
-                let drawing = false;
-                let won = false;
-                let strokes = 0;
+    let drawing = false;
+    let won = false;
+    let strokes = 0;
 
-                function scratchAt(clientX, clientY) {
-                  if (won) return;
-                  const rect = c.getBoundingClientRect();
-                  const x = ((clientX - rect.left) / rect.width) * c.width;
-                  const y = ((clientY - rect.top) / rect.height) * c.height;
-                  ctx.globalCompositeOperation = 'destination-out';
-                  ctx.beginPath();
-                  ctx.arc(x, y, 24, 0, Math.PI * 2);
-                  ctx.fill();
+    function scratchAt(clientX, clientY) {
+      if (won) return;
+      const rect = c.getBoundingClientRect();
+      const x = ((clientX - rect.left) / rect.width) * c.width;
+      const y = ((clientY - rect.top) / rect.height) * c.height;
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(x, y, 24, 0, Math.PI * 2);
+      ctx.fill();
 
-                  strokes++;
-                  if (strokes % 6 === 0) {
-                    const data = ctx.getImageData(0, 0, 280, 180).data;
-                    let cleared = 0;
-                    for (let i = 3; i < data.length; i += 16) {
-                      if (data[i] === 0) cleared++;
-                    }
-                    const pct = Math.min(100, Math.round((cleared / (data.length / 16)) * 100));
-                    status.textContent = `SCRATCHED: ${pct}%`;
-                    if (pct >= 42) {
-                      won = true;
-                      status.textContent = 'CLEARED! ★';
-                      setTimeout(onWin, 250);
-                    }
-                  }
-                }
+      strokes++;
+      if (strokes % 6 === 0) {
+        const data = ctx.getImageData(0, 0, 280, 180).data;
+        let cleared = 0;
+        for (let i = 3; i < data.length; i += 16) {
+          if (data[i] === 0) cleared++;
+        }
+        const pct = Math.min(100, Math.round((cleared / (data.length / 16)) * 100));
+        status.textContent = `SCRATCHED: ${pct}%`;
+        if (pct >= 42) {
+          won = true;
+          status.textContent = 'CLEARED! ★';
+          setTimeout(onWin, 250);
+        }
+      }
+    }
 
-                c.addEventListener('pointerdown', (e) => { drawing = true; scratchAt(e.clientX, e.clientY); });
-                c.addEventListener('pointermove', (e) => { if (drawing) scratchAt(e.clientX, e.clientY); });
-                window.addEventListener('pointerup', () => { drawing = false; });
-              }
+    c.addEventListener('pointerdown', (e) => { drawing = true; scratchAt(e.clientX, e.clientY); });
+    c.addEventListener('pointermove', (e) => { if (drawing) scratchAt(e.clientX, e.clientY); });
+    window.addEventListener('pointerup', () => { drawing = false; });
+  }
 
-              /* 2. DAY 1 GAME 2: Mario Mystery Block [ ? ] */
-              function gameMysteryBlock(onWin) {
-                const { content, status } = createGameShell(
-                  '[ ? ] MYSTERY BLOCK',
-                  'اضربي صندوق ماريو 3 مرات عشان تطلع الكوينز والكارت!',
-                  'HITS: 0 / 3',
-                  onWin
-                );
+  /* 2. DAY 1 GAME 2: Mario Mystery Block [ ? ] */
+  function gameMysteryBlock(onWin) {
+    const { content, status } = createGameShell(
+      '[ ? ] MYSTERY BLOCK',
+      'اضربي صندوق ماريو 3 مرات عشان تطلع الكوينز والكارت!',
+      'HITS: 0 / 3',
+      onWin
+    );
 
-                content.innerHTML = `
+    content.innerHTML = `
       <div class="mystery-stage">
         <div id="m-coin" class="mystery-coin-pop">🪙</div>
         <button type="button" id="m-block" class="mystery-block-btn">?</button>
       </div>
     `;
 
-                let hits = 0;
-                const block = document.getElementById('m-block');
-                const coin = document.getElementById('m-coin');
-
-                block.addEventListener('click', () => {
-                  if (hits >= 3) return;
-                  hits++;
-                  sfxCoinJump();
-                  status.textContent = `HITS: ${hits} / 3`;
-
-                  block.classList.add('hit');
-                  setTimeout(() => block.classList.remove('hit'), 120);
-
-                  coin.textContent = hits === 3 ? '⭐' : '🪙';
-                  coin.classList.remove('bounce');
-                  void coin.offsetWidth;
-                  coin.classList.add('bounce');
-
-                  if (hits >= 3) {
-                    block.textContent = '★';
-                    setTimeout(onWin, 380);
-                  }
-                });
-              }
-
-              /* 3. 3x3 Sliding Tile Puzzle (Easy 4-move shuffle) */
-              function gameSlidingPuzzle(onWin) {
-                const { content, status } = createGameShell(
-                  '🧩 3x3 SLIDING PUZZLE',
-                  'رتّبي الأرقام من 1 لـ 8 بضغطة على الرقم اللي جنب الفراغ!',
-                  'MOVES: 0',
-                  onWin
-                );
-
-                // Start solved and apply 4 valid random non-backtracking moves so it's always quick & solvable
-                let board = [1, 2, 3, 4, 5, 6, 7, 8, 0];
-                let lastEmpty = -1;
-                for (let s = 0; s < 4; s++) {
-                  const empty = board.indexOf(0);
-                  const r = Math.floor(empty / 3), col = empty % 3;
-                  const neighbors = [];
-                  if (r > 0) neighbors.push(empty - 3);
-                  if (r < 2) neighbors.push(empty + 3);
-                  if (col > 0) neighbors.push(empty - 1);
-                  if (col < 2) neighbors.push(empty + 1);
-                  const choices = neighbors.filter((n) => n !== lastEmpty);
-                  const pick = choices[Math.floor(Math.random() * choices.length)];
-                  lastEmpty = empty;
-                  [board[empty], board[pick]] = [board[pick], board[empty]];
-                }
-
-                let moves = 0;
-                const grid = document.createElement('div');
-                grid.className = 'puzzle-3x3';
-                grid.dir = 'ltr';
-                content.appendChild(grid);
-
-                function draw() {
-                  grid.innerHTML = '';
-                  board.forEach((val, idx) => {
-                    const b = document.createElement('button');
-                    b.type = 'button';
-                    b.className = 'puzzle-tile ' + (val === 0 ? 'tile-empty' : (val === idx + 1 ? 'tile-ok' : ''));
-                    b.textContent = val === 0 ? '' : String(val);
-                    b.addEventListener('click', () => {
-                      const empty = board.indexOf(0);
-                      const dist = Math.abs(Math.floor(idx / 3) - Math.floor(empty / 3)) + Math.abs((idx % 3) - (empty % 3));
-                      if (dist !== 1) return;
-                      sfxCoinJump();
-                      [board[idx], board[empty]] = [board[empty], board[idx]];
-                      moves++;
-                      status.textContent = `MOVES: ${moves}`;
-                      draw();
-                      if (board.every((v, i) => (i === 8 ? v === 0 : v === i + 1))) {
-                        setTimeout(onWin, 280);
-                      }
-                    });
-                    grid.appendChild(b);
-                  });
-                }
-                draw();
-              }
-
-              /* 4. 3x3 Rotate-the-Tiles Puzzle */
-              function gameRotateTiles(onWin) {
-                const { content, status } = createGameShell(
-                  '🔄 ROTATE THE TILES',
-                  'لفّي كل الرموز المقلوبة عشان تقف معدولة لفوق 🎄',
-                  'ALIGNED: 0 / 9',
-                  onWin
-                );
-
-                const icons = ['🎄', '⭐', '🎅', '🎁', '❤️', '⛄', '🔔', '🍄', '🎄'];
-                const angles = icons.map((_, i) => (i % 2 === 0 ? 90 : 180));
-                const grid = document.createElement('div');
-                grid.className = 'puzzle-3x3';
-                grid.dir = 'ltr';
-                content.appendChild(grid);
-
-                function draw() {
-                  grid.innerHTML = '';
-                  const aligned = angles.filter((a) => a % 360 === 0).length;
-                  status.textContent = `ALIGNED: ${aligned} / 9`;
-
-                  icons.forEach((ic, idx) => {
-                    const b = document.createElement('button');
-                    b.type = 'button';
-                    const isOk = angles[idx] % 360 === 0;
-                    b.className = 'puzzle-tile ' + (isOk ? 'tile-ok' : '');
-                    b.innerHTML = `<span style="display:inline-block;transform:rotate(${angles[idx]}deg);transition:transform 0.15s;">${ic}</span>`;
-                    b.addEventListener('click', () => {
-                      sfxCoinJump();
-                      angles[idx] = (angles[idx] + 90) % 360;
-                      draw();
-                      if (angles.every((a) => a % 360 === 0)) {
-                        setTimeout(onWin, 260);
-                      }
-                    });
-                    grid.appendChild(b);
-                  });
-                }
-                draw();
-              }
-
-              /* 5. Mario Memory Match */
-              function gameMemoryMatch(onWin) {
-                const { content, status } = createGameShell(
-                  '🃏 MARIO MEMORY MATCH',
-                  'افتحي الكروت وطابقي كل زوجين متشابهين!',
-                  'PAIRS: 0 / 4',
-                  onWin
-                );
-
-                const deck = ['🎄', '🎄', '⭐', '⭐', '🍄', '🍄', '❤️', '❤️'].sort(() => Math.random() - 0.5);
-                let flipped = [];
-                let matchedCount = 0;
-                let lock = false;
-
-                const grid = document.createElement('div');
-                grid.className = 'memory-grid';
-                grid.dir = 'ltr';
-                content.appendChild(grid);
-
-                deck.forEach((sym, idx) => {
-                  const btn = document.createElement('button');
-                  btn.type = 'button';
-                  btn.className = 'mem-card';
-                  btn.textContent = '?';
-                  btn.addEventListener('click', () => {
-                    if (lock || btn.classList.contains('flipped') || btn.classList.contains('matched')) return;
-                    sfxCoinJump();
-                    btn.classList.add('flipped');
-                    btn.textContent = sym;
-                    flipped.push({ btn, sym, idx });
-
-                    if (flipped.length === 2) {
-                      lock = true;
-                      const [a, b] = flipped;
-                      if (a.sym === b.sym) {
-                        a.btn.classList.add('matched');
-                        b.btn.classList.add('matched');
-                        matchedCount++;
-                        status.textContent = `PAIRS: ${matchedCount} / 4`;
-                        flipped = [];
-                        lock = false;
-                        if (matchedCount === 4) setTimeout(onWin, 320);
-                      } else {
-                        setTimeout(() => {
-                          a.btn.classList.remove('flipped');
-                          b.btn.classList.remove('flipped');
-                          a.btn.textContent = '?';
-                          b.btn.textContent = '?';
-                          flipped = [];
-                          lock = false;
-                        }, 520);
-                      }
-                    }
-                  });
-                  grid.appendChild(btn);
-                });
-              }
-
-              /* 6. Catch 10 Falling Christmas Coins & Stars */
-              function gameCatchCoins(onWin) {
-                const { content, status } = createGameShell(
-                  '🪙 CATCH 10 COINS',
-                  'امسكي 10 كوينز ونجوم كريسماس قبل ما يقعوا!',
-                  'CAUGHT: 0 / 10',
-                  onWin
-                );
-
-                const arena = document.createElement('div');
-                arena.className = 'arcade-arena';
-                content.appendChild(arena);
-
-                let caught = 0;
-                const spawner = setInterval(() => {
-                  const item = document.createElement('button');
-                  item.type = 'button';
-                  item.className = 'arena-sprite';
-                  item.textContent = Math.random() < 0.5 ? '🪙' : '⭐';
-                  item.style.left = `${10 + Math.random() * 80}%`;
-                  item.style.top = '-32px';
-                  arena.appendChild(item);
-
-                  let y = -32;
-                  const speed = 2.4 + Math.random() * 1.8;
-                  const fall = setInterval(() => {
-                    y += speed;
-                    item.style.top = `${y}px`;
-                    if (y > 260) {
-                      clearInterval(fall);
-                      item.remove();
-                    }
-                  }, 24);
-                  registerCleanup(() => clearInterval(fall));
-
-                  item.addEventListener('pointerdown', () => {
-                    clearInterval(fall);
-                    item.remove();
-                    caught++;
-                    sfxCoinJump();
-                    status.textContent = `CAUGHT: ${caught} / 10`;
-                    if (caught >= 10) {
-                      clearInterval(spawner);
-                      setTimeout(onWin, 240);
-                    }
-                  });
-                }, 520);
-
-                registerCleanup(() => clearInterval(spawner));
-              }
-
-              /* 7. Catch the Running Christmas Mushroom (3 taps) */
-              function gameRunningMushroom(onWin) {
-                const { content, status } = createGameShell(
-                  '🍄 CATCH THE MUSHROOM',
-                  'امسكي فطر ماريو الهارب 3 مرات!',
-                  'CAUGHT: 0 / 3',
-                  onWin
-                );
-
-                const arena = document.createElement('div');
-                arena.className = 'arcade-arena';
-                content.appendChild(arena);
-
-                const mush = document.createElement('button');
-                mush.type = 'button';
-                mush.className = 'arena-sprite';
-                mush.textContent = '🍄';
-                mush.style.fontSize = '2.6rem';
-                mush.style.transition = 'left 0.32s ease, top 0.32s ease';
-                arena.appendChild(mush);
-
-                function moveMush() {
-                  mush.style.left = `${10 + Math.random() * 72}%`;
-                  mush.style.top = `${12 + Math.random() * 68}%`;
-                }
-                moveMush();
-                const mover = setInterval(moveMush, 820);
-                registerCleanup(() => clearInterval(mover));
-
-                let hits = 0;
-                mush.addEventListener('pointerdown', () => {
-                  hits++;
-                  sfxCoinJump();
-                  status.textContent = `CAUGHT: ${hits} / 3`;
-                  moveMush();
-                  if (hits >= 3) {
-                    clearInterval(mover);
-                    setTimeout(onWin, 250);
-                  }
-                });
-              }
-
-              /* 8. Light Up the Christmas Tree */
-              function gameTreeLights(onWin) {
-                const { content, status } = createGameShell(
-                  '🎄 LIGHT UP THE TREE',
-                  'نوّري كل كرات شجرة الكريسماس السبعة!',
-                  'LIT: 0 / 7',
-                  onWin
-                );
-
-                const wrap = document.createElement('div');
-                wrap.className = 'tree-game-wrap';
-                wrap.innerHTML = '<div class="tree-triangle"></div>';
-                content.appendChild(wrap);
-
-                const coords = [
-                  [103, 56], [82, 100], [126, 102],
-                  [64, 146], [105, 142], [146, 148],
-                  [104, 182]
-                ];
-
-                let lit = 0;
-                coords.forEach(([x, y]) => {
-                  const b = document.createElement('button');
-                  b.type = 'button';
-                  b.className = 'ornament-btn';
-                  b.style.left = x + 'px';
-                  b.style.top = y + 'px';
-                  b.textContent = '●';
-                  b.addEventListener('click', () => {
-                    if (b.classList.contains('lit')) return;
-                    b.classList.add('lit');
-                    b.textContent = '✨';
-                    lit++;
-                    sfxCoinJump();
-                    status.textContent = `LIT: ${lit} / 7`;
-                    if (lit >= 7) setTimeout(onWin, 280);
-                  });
-                  wrap.appendChild(b);
-                });
-              }
-
-              /* 9. Pop 6 Floating Christmas Balloons */
-              function gamePopBalloons(onWin) {
-                const { content, status } = createGameShell(
-                  '🎈 POP 6 BALLOONS',
-                  'فرقعي 6 بالونات كريسماس طايرة!',
-                  'POPPED: 0 / 6',
-                  onWin
-                );
-
-                const arena = document.createElement('div');
-                arena.className = 'arcade-arena';
-                content.appendChild(arena);
-
-                let popped = 0;
-                const spawner = setInterval(() => {
-                  const b = document.createElement('button');
-                  b.type = 'button';
-                  b.className = 'arena-sprite';
-                  b.textContent = '🎈';
-                  b.style.fontSize = '2.4rem';
-                  b.style.left = `${10 + Math.random() * 76}%`;
-                  b.style.top = '250px';
-                  arena.appendChild(b);
-
-                  let y = 250;
-                  const rise = setInterval(() => {
-                    y -= 2.4;
-                    b.style.top = `${y}px`;
-                    if (y < -48) {
-                      clearInterval(rise);
-                      b.remove();
-                    }
-                  }, 24);
-                  registerCleanup(() => clearInterval(rise));
-
-                  b.addEventListener('pointerdown', () => {
-                    clearInterval(rise);
-                    b.remove();
-                    popped++;
-                    sfxCoinJump();
-                    status.textContent = `POPPED: ${popped} / 6`;
-                    if (popped >= 6) {
-                      clearInterval(spawner);
-                      setTimeout(onWin, 240);
-                    }
-                  });
-                }, 580);
-                registerCleanup(() => clearInterval(spawner));
-              }
-
-              /* 10. Connect the Mario Pipe */
-              function gameConnectPipe(onWin) {
-                const { content, status } = createGameShell(
-                  '🔧 CONNECT THE PIPE',
-                  'لفّي مواسير ماريو عشان توصل الخط من البداية للنهاية!',
-                  'ALIGNED: 0 / 4',
-                  onWin
-                );
-
-                const angles = [90, 90, 90, 90];
-                const row = document.createElement('div');
-                row.className = 'pipe-row';
-                row.dir = 'ltr';
-                content.appendChild(row);
-
-                function draw() {
-                  row.innerHTML = '<span style="font-size:1.5rem;">🟢▶</span>';
-                  const ok = angles.filter((a) => a % 180 === 0).length;
-                  status.textContent = `ALIGNED: ${ok} / 4`;
-
-                  angles.forEach((ang, i) => {
-                    const b = document.createElement('button');
-                    b.type = 'button';
-                    b.className = 'pipe-seg ' + (ang % 180 === 0 ? 'aligned' : '');
-                    b.innerHTML = `<span style="display:inline-block;transform:rotate(${ang}deg);">━</span>`;
-                    b.addEventListener('click', () => {
-                      sfxCoinJump();
-                      angles[i] = (angles[i] + 90) % 360;
-                      draw();
-                      if (angles.every((a) => a % 180 === 0)) setTimeout(onWin, 260);
-                    });
-                    row.appendChild(b);
-                  });
-
-                  const end = document.createElement('span');
-                  end.style.fontSize = '1.5rem';
-                  end.textContent = '★';
-                  row.appendChild(end);
-                }
-                draw();
-              }
-
-              /* 11. Unwrap the Gift Box */
-              function gameUnwrapGift(onWin) {
-                const { content, status } = createGameShell(
-                  '🎁 UNWRAP THE GIFT',
-                  'اضغطي بسرعة 10 مرات عشان تفكي شريط الهدية!',
-                  'TAPS: 0 / 10',
-                  onWin
-                );
-
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'gift-box-btn';
-                btn.textContent = '🎁';
-                content.appendChild(btn);
-
-                let taps = 0;
-                btn.addEventListener('click', () => {
-                  if (taps >= 10) return;
-                  taps++;
-                  sfxCoinJump();
-                  status.textContent = `TAPS: ${taps} / 10`;
-                  if (taps >= 10) {
-                    btn.textContent = '✨';
-                    setTimeout(onWin, 280);
-                  }
-                });
-              }
-
-              /* 12. Snowman Whack-a-Mole (Mario Green Pipes) */
-              function gameSnowmanWhack(onWin) {
-                const { content, status } = createGameShell(
-                  '⛄ SNOWMAN PIPES',
-                  'اضغطي على 6 رجال تلج وهما بيطلعوا من مواسير ماريو!',
-                  'HIT: 0 / 6',
-                  onWin
-                );
-
-                const grid = document.createElement('div');
-                grid.className = 'whack-grid';
-                grid.dir = 'ltr';
-                content.appendChild(grid);
-
-                const moles = [];
-                let hits = 0;
-
-                for (let i = 0; i < 6; i++) {
-                  const hole = document.createElement('div');
-                  hole.className = 'mario-pipe-hole';
-                  const mole = document.createElement('button');
-                  mole.type = 'button';
-                  mole.className = 'snowman-mole';
-                  mole.textContent = '⛄';
-                  const rim = document.createElement('div');
-                  rim.className = 'pipe-rim';
-                  hole.appendChild(mole);
-                  hole.appendChild(rim);
-                  grid.appendChild(hole);
-                  moles.push(mole);
-
-                  mole.addEventListener('pointerdown', () => {
-                    if (!mole.classList.contains('up')) return;
-                    mole.classList.remove('up');
-                    hits++;
-                    sfxCoinJump();
-                    status.textContent = `HIT: ${hits} / 6`;
-                    if (hits >= 6) {
-                      clearInterval(loop);
-                      setTimeout(onWin, 260);
-                    }
-                  });
-                }
-
-                const loop = setInterval(() => {
-                  moles.forEach((m) => m.classList.remove('up'));
-                  const pick = moles[Math.floor(Math.random() * moles.length)];
-                  pick.classList.add('up');
-                }, 760);
-                registerCleanup(() => clearInterval(loop));
-              }
-
-              /* 13. Santa Hat Shell Game */
-              function gameSantaShell(onWin) {
-                const { content, status } = createGameShell(
-                  '🎅 SANTA HAT SHELL GAME',
-                  'ركزي القلب ❤️ استخبى تحت أنهي طاقية بابا نويل!',
-                  'WATCH CLOSELY...',
-                  onWin
-                );
-
-                const row = document.createElement('div');
-                row.className = 'shell-row';
-                row.dir = 'ltr';
-                content.appendChild(row);
-
-                let winningIdx = Math.floor(Math.random() * 3);
-                let canPick = false;
-                const hats = [];
-
-                for (let i = 0; i < 3; i++) {
-                  const b = document.createElement('button');
-                  b.type = 'button';
-                  b.className = 'santa-hat-btn';
-                  b.textContent = i === winningIdx ? '❤️' : '🎅';
-                  row.appendChild(b);
-                  hats.push(b);
-
-                  b.addEventListener('click', () => {
-                    if (!canPick) return;
-                    if (i === winningIdx) {
-                      b.textContent = '❤️';
-                      sfxCoinJump();
-                      status.textContent = 'FOUND IT! ★';
-                      canPick = false;
-                      setTimeout(onWin, 320);
-                    } else {
-                      sfxPunch();
-                      b.textContent = '❄️';
-                      status.textContent = 'TRY AGAIN!';
-                    }
-                  });
-                }
-
-                const t1 = setTimeout(() => {
-                  hats.forEach((h) => { h.textContent = '🎅'; h.classList.add('shuffling'); });
-                  status.textContent = 'SHUFFLING...';
-                }, 900);
-
-                const t2 = setTimeout(() => {
-                  winningIdx = Math.floor(Math.random() * 3);
-                  hats.forEach((h) => h.classList.remove('shuffling'));
-                  status.textContent = 'PICK A HAT!';
-                  canPick = true;
-                }, 1750);
-
-                registerCleanup(() => { clearTimeout(t1); clearTimeout(t2); });
-              }
-
-              /* 14. Dodge Snowballs & Collect 5 Hearts */
-              function gameDodgeCollect(onWin) {
-                const { content, status } = createGameShell(
-                  '❤️ COLLECT 5 HEARTS',
-                  'حرّكي السلة يمين وشمال عشان تجمعي 5 قلوب وتفادي التلج!',
-                  'HEARTS: 0 / 5',
-                  onWin
-                );
-
-                const arena = document.createElement('div');
-                arena.className = 'arcade-arena';
-                content.appendChild(arena);
-
-                const player = document.createElement('div');
-                player.className = 'player-catcher';
-                player.textContent = '🛷';
-                let px = 50;
-                player.style.left = '50%';
-                arena.appendChild(player);
-
-                function moveToClientX(clientX) {
-                  const rect = arena.getBoundingClientRect();
-                  px = Math.max(10, Math.min(90, ((clientX - rect.left) / rect.width) * 100));
-                  player.style.left = px + '%';
-                }
-                arena.addEventListener('pointermove', (e) => moveToClientX(e.clientX));
-                arena.addEventListener('pointerdown', (e) => moveToClientX(e.clientX));
-
-                let hearts = 0;
-                const spawner = setInterval(() => {
-                  const isHeart = Math.random() < 0.72;
-                  const el = document.createElement('div');
-                  el.className = 'arena-sprite';
-                  el.style.pointerEvents = 'none';
-                  el.textContent = isHeart ? '❤️' : '❄️';
-                  const sx = 10 + Math.random() * 80;
-                  el.style.left = sx + '%';
-                  el.style.top = '-28px';
-                  arena.appendChild(el);
-
-                  let y = -28;
-                  const fall = setInterval(() => {
-                    y += 3.2;
-                    el.style.top = y + 'px';
-                    if (y >= 190 && y <= 232 && Math.abs(sx - px) < 16) {
-                      clearInterval(fall);
-                      el.remove();
-                      if (isHeart) {
-                        hearts++;
-                        sfxCoinJump();
-                        status.textContent = `HEARTS: ${hearts} / 5`;
-                        if (hearts >= 5) {
-                          clearInterval(spawner);
-                          setTimeout(onWin, 240);
-                        }
-                      } else {
-                        sfxPunch();
-                      }
-                    } else if (y > 260) {
-                      clearInterval(fall);
-                      el.remove();
-                    }
-                  }, 24);
-                  registerCleanup(() => clearInterval(fall));
-                }, 560);
-                registerCleanup(() => clearInterval(spawner));
-              }
-
-              /* 15. DAY 17 SPECIAL: Mario Flagpole Jump */
-              function gameFlagpoleJump(onWin) {
-                const { content, status } = createGameShell(
-                  '🚩 MARIO FLAGPOLE JUMP',
-                  'اضغطي JUMP لما المؤشر يوصل للمنطقة الذهبية فوق عشان تنطي على العلم!',
-                  'AIM FOR THE GOLD TOP!',
-                  onWin
-                );
-
-                content.innerHTML = `
+    let hits = 0;
+    const block = document.getElementById('m-block');
+    const coin = document.getElementById('m-coin');
+
+    block.addEventListener('click', () => {
+      if (hits >= 3) return;
+      hits++;
+      sfxCoinJump();
+      status.textContent = `HITS: ${hits} / 3`;
+
+      block.classList.add('hit');
+      setTimeout(() => block.classList.remove('hit'), 120);
+
+      coin.textContent = hits === 3 ? '⭐' : '🪙';
+      coin.classList.remove('bounce');
+      void coin.offsetWidth;
+      coin.classList.add('bounce');
+
+      if (hits >= 3) {
+        block.textContent = '★';
+        setTimeout(onWin, 380);
+      }
+    });
+  }
+
+  /* 3. 3x3 Sliding Tile Puzzle (Easy 4-move shuffle) */
+  function gameSlidingPuzzle(onWin) {
+    const { content, status } = createGameShell(
+      '🧩 3x3 SLIDING PUZZLE',
+      'رتّبي الأرقام من 1 لـ 8 بضغطة على الرقم اللي جنب الفراغ!',
+      'MOVES: 0',
+      onWin
+    );
+
+    // Start solved and apply 4 valid random non-backtracking moves so it's always quick & solvable
+    let board = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+    let lastEmpty = -1;
+    for (let s = 0; s < 4; s++) {
+      const empty = board.indexOf(0);
+      const r = Math.floor(empty / 3), col = empty % 3;
+      const neighbors = [];
+      if (r > 0) neighbors.push(empty - 3);
+      if (r < 2) neighbors.push(empty + 3);
+      if (col > 0) neighbors.push(empty - 1);
+      if (col < 2) neighbors.push(empty + 1);
+      const choices = neighbors.filter((n) => n !== lastEmpty);
+      const pick = choices[Math.floor(Math.random() * choices.length)];
+      lastEmpty = empty;
+      [board[empty], board[pick]] = [board[pick], board[empty]];
+    }
+
+    let moves = 0;
+    const grid = document.createElement('div');
+    grid.className = 'puzzle-3x3';
+    grid.dir = 'ltr';
+    content.appendChild(grid);
+
+    function draw() {
+      grid.innerHTML = '';
+      board.forEach((val, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'puzzle-tile ' + (val === 0 ? 'tile-empty' : (val === idx + 1 ? 'tile-ok' : ''));
+        b.textContent = val === 0 ? '' : String(val);
+        b.addEventListener('click', () => {
+          const empty = board.indexOf(0);
+          const dist = Math.abs(Math.floor(idx / 3) - Math.floor(empty / 3)) + Math.abs((idx % 3) - (empty % 3));
+          if (dist !== 1) return;
+          sfxCoinJump();
+          [board[idx], board[empty]] = [board[empty], board[idx]];
+          moves++;
+          status.textContent = `MOVES: ${moves}`;
+          draw();
+          if (board.every((v, i) => (i === 8 ? v === 0 : v === i + 1))) {
+            setTimeout(onWin, 280);
+          }
+        });
+        grid.appendChild(b);
+      });
+    }
+    draw();
+  }
+
+  /* 4. 3x3 Rotate-the-Tiles Puzzle */
+  function gameRotateTiles(onWin) {
+    const { content, status } = createGameShell(
+      '🔄 ROTATE THE TILES',
+      'لفّي كل الرموز المقلوبة عشان تقف معدولة لفوق 🎄',
+      'ALIGNED: 0 / 9',
+      onWin
+    );
+
+    const icons = ['🎄', '⭐', '🎅', '🎁', '❤️', '⛄', '🔔', '🍄', '🎄'];
+    const angles = icons.map((_, i) => (i % 2 === 0 ? 90 : 180));
+    const grid = document.createElement('div');
+    grid.className = 'puzzle-3x3';
+    grid.dir = 'ltr';
+    content.appendChild(grid);
+
+    function draw() {
+      grid.innerHTML = '';
+      const aligned = angles.filter((a) => a % 360 === 0).length;
+      status.textContent = `ALIGNED: ${aligned} / 9`;
+
+      icons.forEach((ic, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        const isOk = angles[idx] % 360 === 0;
+        b.className = 'puzzle-tile ' + (isOk ? 'tile-ok' : '');
+        b.innerHTML = `<span style="display:inline-block;transform:rotate(${angles[idx]}deg);transition:transform 0.15s;">${ic}</span>`;
+        b.addEventListener('click', () => {
+          sfxCoinJump();
+          angles[idx] = (angles[idx] + 90) % 360;
+          draw();
+          if (angles.every((a) => a % 360 === 0)) {
+            setTimeout(onWin, 260);
+          }
+        });
+        grid.appendChild(b);
+      });
+    }
+    draw();
+  }
+
+  /* 5. Mario Memory Match */
+  function gameMemoryMatch(onWin) {
+    const { content, status } = createGameShell(
+      '🃏 MARIO MEMORY MATCH',
+      'افتحي الكروت وطابقي كل زوجين متشابهين!',
+      'PAIRS: 0 / 4',
+      onWin
+    );
+
+    const deck = ['🎄', '🎄', '⭐', '⭐', '🍄', '🍄', '❤️', '❤️'].sort(() => Math.random() - 0.5);
+    let flipped = [];
+    let matchedCount = 0;
+    let lock = false;
+
+    const grid = document.createElement('div');
+    grid.className = 'memory-grid';
+    grid.dir = 'ltr';
+    content.appendChild(grid);
+
+    deck.forEach((sym, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mem-card';
+      btn.textContent = '?';
+      btn.addEventListener('click', () => {
+        if (lock || btn.classList.contains('flipped') || btn.classList.contains('matched')) return;
+        sfxCoinJump();
+        btn.classList.add('flipped');
+        btn.textContent = sym;
+        flipped.push({ btn, sym, idx });
+
+        if (flipped.length === 2) {
+          lock = true;
+          const [a, b] = flipped;
+          if (a.sym === b.sym) {
+            a.btn.classList.add('matched');
+            b.btn.classList.add('matched');
+            matchedCount++;
+            status.textContent = `PAIRS: ${matchedCount} / 4`;
+            flipped = [];
+            lock = false;
+            if (matchedCount === 4) setTimeout(onWin, 320);
+          } else {
+            setTimeout(() => {
+              a.btn.classList.remove('flipped');
+              b.btn.classList.remove('flipped');
+              a.btn.textContent = '?';
+              b.btn.textContent = '?';
+              flipped = [];
+              lock = false;
+            }, 520);
+          }
+        }
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  /* 6. Catch 10 Falling Christmas Coins & Stars */
+  function gameCatchCoins(onWin) {
+    const { content, status } = createGameShell(
+      '🪙 CATCH 10 COINS',
+      'امسكي 10 كوينز ونجوم كريسماس قبل ما يقعوا!',
+      'CAUGHT: 0 / 10',
+      onWin
+    );
+
+    const arena = document.createElement('div');
+    arena.className = 'arcade-arena';
+    content.appendChild(arena);
+
+    let caught = 0;
+    const spawner = setInterval(() => {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'arena-sprite';
+      item.textContent = Math.random() < 0.5 ? '🪙' : '⭐';
+      item.style.left = `${10 + Math.random() * 80}%`;
+      item.style.top = '-32px';
+      arena.appendChild(item);
+
+      let y = -32;
+      const speed = 2.4 + Math.random() * 1.8;
+      const fall = setInterval(() => {
+        y += speed;
+        item.style.top = `${y}px`;
+        if (y > 260) {
+          clearInterval(fall);
+          item.remove();
+        }
+      }, 24);
+      registerCleanup(() => clearInterval(fall));
+
+      item.addEventListener('pointerdown', () => {
+        clearInterval(fall);
+        item.remove();
+        caught++;
+        sfxCoinJump();
+        status.textContent = `CAUGHT: ${caught} / 10`;
+        if (caught >= 10) {
+          clearInterval(spawner);
+          setTimeout(onWin, 240);
+        }
+      });
+    }, 520);
+
+    registerCleanup(() => clearInterval(spawner));
+  }
+
+  /* 7. Catch the Running Christmas Mushroom (3 taps) */
+  function gameRunningMushroom(onWin) {
+    const { content, status } = createGameShell(
+      '🍄 CATCH THE MUSHROOM',
+      'امسكي فطر ماريو الهارب 3 مرات!',
+      'CAUGHT: 0 / 3',
+      onWin
+    );
+
+    const arena = document.createElement('div');
+    arena.className = 'arcade-arena';
+    content.appendChild(arena);
+
+    const mush = document.createElement('button');
+    mush.type = 'button';
+    mush.className = 'arena-sprite';
+    mush.textContent = '🍄';
+    mush.style.fontSize = '2.6rem';
+    mush.style.transition = 'left 0.32s ease, top 0.32s ease';
+    arena.appendChild(mush);
+
+    function moveMush() {
+      mush.style.left = `${10 + Math.random() * 72}%`;
+      mush.style.top = `${12 + Math.random() * 68}%`;
+    }
+    moveMush();
+    const mover = setInterval(moveMush, 820);
+    registerCleanup(() => clearInterval(mover));
+
+    let hits = 0;
+    mush.addEventListener('pointerdown', () => {
+      hits++;
+      sfxCoinJump();
+      status.textContent = `CAUGHT: ${hits} / 3`;
+      moveMush();
+      if (hits >= 3) {
+        clearInterval(mover);
+        setTimeout(onWin, 250);
+      }
+    });
+  }
+
+  /* 8. Light Up the Christmas Tree */
+  function gameTreeLights(onWin) {
+    const { content, status } = createGameShell(
+      '🎄 LIGHT UP THE TREE',
+      'نوّري كل كرات شجرة الكريسماس السبعة!',
+      'LIT: 0 / 7',
+      onWin
+    );
+
+    const wrap = document.createElement('div');
+    wrap.className = 'tree-game-wrap';
+    wrap.innerHTML = '<div class="tree-triangle"></div>';
+    content.appendChild(wrap);
+
+    const coords = [
+      [103, 56], [82, 100], [126, 102],
+      [64, 146], [105, 142], [146, 148],
+      [104, 182]
+    ];
+
+    let lit = 0;
+    coords.forEach(([x, y]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ornament-btn';
+      b.style.left = x + 'px';
+      b.style.top = y + 'px';
+      b.textContent = '●';
+      b.addEventListener('click', () => {
+        if (b.classList.contains('lit')) return;
+        b.classList.add('lit');
+        b.textContent = '✨';
+        lit++;
+        sfxCoinJump();
+        status.textContent = `LIT: ${lit} / 7`;
+        if (lit >= 7) setTimeout(onWin, 280);
+      });
+      wrap.appendChild(b);
+    });
+  }
+
+  /* 9. Pop 6 Floating Christmas Balloons */
+  function gamePopBalloons(onWin) {
+    const { content, status } = createGameShell(
+      '🎈 POP 6 BALLOONS',
+      'فرقعي 6 بالونات كريسماس طايرة!',
+      'POPPED: 0 / 6',
+      onWin
+    );
+
+    const arena = document.createElement('div');
+    arena.className = 'arcade-arena';
+    content.appendChild(arena);
+
+    let popped = 0;
+    const spawner = setInterval(() => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'arena-sprite';
+      b.textContent = '🎈';
+      b.style.fontSize = '2.4rem';
+      b.style.left = `${10 + Math.random() * 76}%`;
+      b.style.top = '250px';
+      arena.appendChild(b);
+
+      let y = 250;
+      const rise = setInterval(() => {
+        y -= 2.4;
+        b.style.top = `${y}px`;
+        if (y < -48) {
+          clearInterval(rise);
+          b.remove();
+        }
+      }, 24);
+      registerCleanup(() => clearInterval(rise));
+
+      b.addEventListener('pointerdown', () => {
+        clearInterval(rise);
+        b.remove();
+        popped++;
+        sfxCoinJump();
+        status.textContent = `POPPED: ${popped} / 6`;
+        if (popped >= 6) {
+          clearInterval(spawner);
+          setTimeout(onWin, 240);
+        }
+      });
+    }, 580);
+    registerCleanup(() => clearInterval(spawner));
+  }
+
+  /* 10. Connect the Mario Pipe */
+  function gameConnectPipe(onWin) {
+    const { content, status } = createGameShell(
+      '🔧 CONNECT THE PIPE',
+      'لفّي مواسير ماريو عشان توصل الخط من البداية للنهاية!',
+      'ALIGNED: 0 / 4',
+      onWin
+    );
+
+    const angles = [90, 90, 90, 90];
+    const row = document.createElement('div');
+    row.className = 'pipe-row';
+    row.dir = 'ltr';
+    content.appendChild(row);
+
+    function draw() {
+      row.innerHTML = '<span style="font-size:1.5rem;">🟢▶</span>';
+      const ok = angles.filter((a) => a % 180 === 0).length;
+      status.textContent = `ALIGNED: ${ok} / 4`;
+
+      angles.forEach((ang, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pipe-seg ' + (ang % 180 === 0 ? 'aligned' : '');
+        b.innerHTML = `<span style="display:inline-block;transform:rotate(${ang}deg);">━</span>`;
+        b.addEventListener('click', () => {
+          sfxCoinJump();
+          angles[i] = (angles[i] + 90) % 360;
+          draw();
+          if (angles.every((a) => a % 180 === 0)) setTimeout(onWin, 260);
+        });
+        row.appendChild(b);
+      });
+
+      const end = document.createElement('span');
+      end.style.fontSize = '1.5rem';
+      end.textContent = '★';
+      row.appendChild(end);
+    }
+    draw();
+  }
+
+  /* 11. Unwrap the Gift Box */
+  function gameUnwrapGift(onWin) {
+    const { content, status } = createGameShell(
+      '🎁 UNWRAP THE GIFT',
+      'اضغطي بسرعة 10 مرات عشان تفكي شريط الهدية!',
+      'TAPS: 0 / 10',
+      onWin
+    );
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'gift-box-btn';
+    btn.textContent = '🎁';
+    content.appendChild(btn);
+
+    let taps = 0;
+    btn.addEventListener('click', () => {
+      if (taps >= 10) return;
+      taps++;
+      sfxCoinJump();
+      status.textContent = `TAPS: ${taps} / 10`;
+      if (taps >= 10) {
+        btn.textContent = '✨';
+        setTimeout(onWin, 280);
+      }
+    });
+  }
+
+  /* 12. Snowman Whack-a-Mole (Mario Green Pipes) */
+  function gameSnowmanWhack(onWin) {
+    const { content, status } = createGameShell(
+      '⛄ SNOWMAN PIPES',
+      'اضغطي على 6 رجال تلج وهما بيطلعوا من مواسير ماريو!',
+      'HIT: 0 / 6',
+      onWin
+    );
+
+    const grid = document.createElement('div');
+    grid.className = 'whack-grid';
+    grid.dir = 'ltr';
+    content.appendChild(grid);
+
+    const moles = [];
+    let hits = 0;
+
+    for (let i = 0; i < 6; i++) {
+      const hole = document.createElement('div');
+      hole.className = 'mario-pipe-hole';
+      const mole = document.createElement('button');
+      mole.type = 'button';
+      mole.className = 'snowman-mole';
+      mole.textContent = '⛄';
+      const rim = document.createElement('div');
+      rim.className = 'pipe-rim';
+      hole.appendChild(mole);
+      hole.appendChild(rim);
+      grid.appendChild(hole);
+      moles.push(mole);
+
+      mole.addEventListener('pointerdown', () => {
+        if (!mole.classList.contains('up')) return;
+        mole.classList.remove('up');
+        hits++;
+        sfxCoinJump();
+        status.textContent = `HIT: ${hits} / 6`;
+        if (hits >= 6) {
+          clearInterval(loop);
+          setTimeout(onWin, 260);
+        }
+      });
+    }
+
+    const loop = setInterval(() => {
+      moles.forEach((m) => m.classList.remove('up'));
+      const pick = moles[Math.floor(Math.random() * moles.length)];
+      pick.classList.add('up');
+    }, 760);
+    registerCleanup(() => clearInterval(loop));
+  }
+
+  /* 13. Santa Hat Shell Game */
+  function gameSantaShell(onWin) {
+    const { content, status } = createGameShell(
+      '🎅 SANTA HAT SHELL GAME',
+      'ركزي القلب ❤️ استخبى تحت أنهي طاقية بابا نويل!',
+      'WATCH CLOSELY...',
+      onWin
+    );
+
+    const row = document.createElement('div');
+    row.className = 'shell-row';
+    row.dir = 'ltr';
+    content.appendChild(row);
+
+    let winningIdx = Math.floor(Math.random() * 3);
+    let canPick = false;
+    const hats = [];
+
+    for (let i = 0; i < 3; i++) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'santa-hat-btn';
+      b.textContent = i === winningIdx ? '❤️' : '🎅';
+      row.appendChild(b);
+      hats.push(b);
+
+      b.addEventListener('click', () => {
+        if (!canPick) return;
+        if (i === winningIdx) {
+          b.textContent = '❤️';
+          sfxCoinJump();
+          status.textContent = 'FOUND IT! ★';
+          canPick = false;
+          setTimeout(onWin, 320);
+        } else {
+          sfxPunch();
+          b.textContent = '❄️';
+          status.textContent = 'TRY AGAIN!';
+        }
+      });
+    }
+
+    const t1 = setTimeout(() => {
+      hats.forEach((h) => { h.textContent = '🎅'; h.classList.add('shuffling'); });
+      status.textContent = 'SHUFFLING...';
+    }, 900);
+
+    const t2 = setTimeout(() => {
+      winningIdx = Math.floor(Math.random() * 3);
+      hats.forEach((h) => h.classList.remove('shuffling'));
+      status.textContent = 'PICK A HAT!';
+      canPick = true;
+    }, 1750);
+
+    registerCleanup(() => { clearTimeout(t1); clearTimeout(t2); });
+  }
+
+  /* 14. Dodge Snowballs & Collect 5 Hearts */
+  function gameDodgeCollect(onWin) {
+    const { content, status } = createGameShell(
+      '❤️ COLLECT 5 HEARTS',
+      'حرّكي السلة يمين وشمال عشان تجمعي 5 قلوب وتفادي التلج!',
+      'HEARTS: 0 / 5',
+      onWin
+    );
+
+    const arena = document.createElement('div');
+    arena.className = 'arcade-arena';
+    content.appendChild(arena);
+
+    const player = document.createElement('div');
+    player.className = 'player-catcher';
+    player.textContent = '🛷';
+    let px = 50;
+    player.style.left = '50%';
+    arena.appendChild(player);
+
+    function moveToClientX(clientX) {
+      const rect = arena.getBoundingClientRect();
+      px = Math.max(10, Math.min(90, ((clientX - rect.left) / rect.width) * 100));
+      player.style.left = px + '%';
+    }
+    arena.addEventListener('pointermove', (e) => moveToClientX(e.clientX));
+    arena.addEventListener('pointerdown', (e) => moveToClientX(e.clientX));
+
+    let hearts = 0;
+    const spawner = setInterval(() => {
+      const isHeart = Math.random() < 0.72;
+      const el = document.createElement('div');
+      el.className = 'arena-sprite';
+      el.style.pointerEvents = 'none';
+      el.textContent = isHeart ? '❤️' : '❄️';
+      const sx = 10 + Math.random() * 80;
+      el.style.left = sx + '%';
+      el.style.top = '-28px';
+      arena.appendChild(el);
+
+      let y = -28;
+      const fall = setInterval(() => {
+        y += 3.2;
+        el.style.top = y + 'px';
+        if (y >= 190 && y <= 232 && Math.abs(sx - px) < 16) {
+          clearInterval(fall);
+          el.remove();
+          if (isHeart) {
+            hearts++;
+            sfxCoinJump();
+            status.textContent = `HEARTS: ${hearts} / 5`;
+            if (hearts >= 5) {
+              clearInterval(spawner);
+              setTimeout(onWin, 240);
+            }
+          } else {
+            sfxPunch();
+          }
+        } else if (y > 260) {
+          clearInterval(fall);
+          el.remove();
+        }
+      }, 24);
+      registerCleanup(() => clearInterval(fall));
+    }, 560);
+    registerCleanup(() => clearInterval(spawner));
+  }
+
+  /* 15. DAY 17 SPECIAL: Mario Flagpole Jump */
+  function gameFlagpoleJump(onWin) {
+    const { content, status } = createGameShell(
+      '🚩 MARIO FLAGPOLE JUMP',
+      'اضغطي JUMP لما المؤشر يوصل للمنطقة الذهبية فوق عشان تنطي على العلم!',
+      'AIM FOR THE GOLD TOP!',
+      onWin
+    );
+
+    content.innerHTML = `
       <div class="flagpole-arena">
         <div class="flagpole-pole">
           <div class="flagpole-top-ball"></div>
@@ -2098,75 +2099,75 @@
       </button>
     `;
 
-                const cursor = document.getElementById('fp-cursor');
-                const jumper = document.getElementById('mario-jumper');
-                let y = 140;
-                let dir = -1;
-                let done = false;
+    const cursor = document.getElementById('fp-cursor');
+    const jumper = document.getElementById('mario-jumper');
+    let y = 140;
+    let dir = -1;
+    let done = false;
 
-                const anim = setInterval(() => {
-                  if (done) return;
-                  y += dir * 4.5;
-                  if (y <= 4) dir = 1;
-                  if (y >= 158) dir = -1;
-                  cursor.style.top = y + 'px';
-                }, 20);
-                registerCleanup(() => clearInterval(anim));
+    const anim = setInterval(() => {
+      if (done) return;
+      y += dir * 4.5;
+      if (y <= 4) dir = 1;
+      if (y >= 158) dir = -1;
+      cursor.style.top = y + 'px';
+    }, 20);
+    registerCleanup(() => clearInterval(anim));
 
-                document.getElementById('fp-jump-btn').addEventListener('click', () => {
-                  if (done) return;
-                  if (y >= 6 && y <= 62) {
-                    done = true;
-                    clearInterval(anim);
-                    sfxStageClear();
-                    jumper.style.bottom = '145px';
-                    status.textContent = '★ TOP OF THE FLAGPOLE! ★';
-                    setTimeout(onWin, 600);
-                  } else {
-                    sfxPunch();
-                    status.textContent = 'ALMOST! TRY AGAIN!';
-                  }
-                });
-              }
+    document.getElementById('fp-jump-btn').addEventListener('click', () => {
+      if (done) return;
+      if (y >= 6 && y <= 62) {
+        done = true;
+        clearInterval(anim);
+        sfxStageClear();
+        jumper.style.bottom = '145px';
+        status.textContent = '★ TOP OF THE FLAGPOLE! ★';
+        setTimeout(onWin, 600);
+      } else {
+        sfxPunch();
+        status.textContent = 'ALMOST! TRY AGAIN!';
+      }
+    });
+  }
 
-              /* ========================================================================
-                 11. BOOTSTRAP
-                 ======================================================================== */
-              document.addEventListener('DOMContentLoaded', () => {
-                loadState();
-                updateHud();
-                initCanvases();
-                bindSecretAdmin();
-                renderWorldMap();
-                syncCairoTime();
+  /* ========================================================================
+     11. BOOTSTRAP
+     ======================================================================== */
+  document.addEventListener('DOMContentLoaded', () => {
+    loadState();
+    updateHud();
+    initCanvases();
+    bindSecretAdmin();
+    renderWorldMap();
+    syncCairoTime();
 
-                setInterval(tickClockAndCountdown, 1000);
+    setInterval(tickClockAndCountdown, 1000);
 
-                if (musicToggleBtn) {
-                  musicToggleBtn.addEventListener('click', () => {
-                    sfxCoinJump();
-                    toggleMusic();
-                  });
-                }
+    if (musicToggleBtn) {
+      musicToggleBtn.addEventListener('click', () => {
+        sfxCoinJump();
+        toggleMusic();
+      });
+    }
 
-                const backMapBtn = document.getElementById('stage-back-map-btn');
-                if (backMapBtn) {
-                  backMapBtn.addEventListener('click', () => {
-                    sfxCoinJump();
-                    showWorldMap();
-                  });
-                }
+    const backMapBtn = document.getElementById('stage-back-map-btn');
+    if (backMapBtn) {
+      backMapBtn.addEventListener('click', () => {
+        sfxCoinJump();
+        showWorldMap();
+      });
+    }
 
-                // Auto-start local background audio on the very first click/tap anywhere
-                document.body.addEventListener(
-                  'click',
-                  (e) => {
-                    getAudioCtx();
-                    if (!e.target.closest('#music-toggle-btn')) {
-                      startMusicOnGesture();
-                    }
-                  },
-                  { once: true }
-                );
-              });
-            })();
+    // Auto-start local background audio on the very first click/tap anywhere
+    document.body.addEventListener(
+      'click',
+      (e) => {
+        getAudioCtx();
+        if (!e.target.closest('#music-toggle-btn')) {
+          startMusicOnGesture();
+        }
+      },
+      { once: true }
+    );
+  });
+})();
