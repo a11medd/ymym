@@ -3,40 +3,43 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ymym — for نن عين احمد 🎄🎮</title>
-  <meta name="description" content="ymym — 17-Day Super Mario Winter World Christmas & New Year Advent Arcade" />
+  <meta name="description" content="YMYM Winter World — 17-Day Christmas & New Year Pixel-Art Advent Arcade" />
 
   <!-- Google Fonts: Press Start 2P (8-Bit Arcade) + Cairo (Egyptian Arabic) + Noto Color Emoji -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Noto+Color+Emoji&family=Press+Start+2P&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Noto+Color+Emoji&family=Press+Start+2P&display=swap"
     rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261216" />
+  <link rel="stylesheet" href="styles.css?v=20261218e" />
 </head>
 
 <body>
-  <!-- Pixel Snowfall & Fireworks Canvas -->
+  <!-- Pixel Snowfall & Fireworks/Confetti Canvas -->
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
-  <!-- Scenery Horizon: Pixel Clouds, Christmas Pine Trees & Snowy Brick Ground -->
+  <!-- Scenery Horizon: Pixel Clouds, Christmas Pine Trees, Gifts & Snowy Brick Ground -->
   <div class="winter-scenery" aria-hidden="true">
     <div class="pixel-cloud cloud-1"></div>
     <div class="pixel-cloud cloud-2"></div>
     <div class="pixel-cloud cloud-3"></div>
     <div class="horizon-trees">
       <div class="pixel-pine pine-1"></div>
+      <div class="scenery-gifts">🎁✨</div>
       <div class="pixel-pine pine-2"></div>
+      <div class="scenery-gifts">⛄🎄</div>
       <div class="pixel-pine pine-3"></div>
+      <div class="scenery-gifts">🎁🌟</div>
       <div class="pixel-pine pine-4"></div>
     </div>
     <div class="snowy-ground"></div>
   </div>
 
-  <!-- Native Local Audio File (Starts directly at 0:34 via Media Fragment + JS seek) -->
+  <!-- Native Local Audio File (Starts directly at 0:34 via Media Fragment + JS seek — DO NOT REPLACE) -->
   <audio id="bg-audio" src="snowman.mp3#t=34" preload="auto"></audio>
 
   <!-- ========================================================================
@@ -44,7 +47,7 @@
        ======================================================================== -->
   <header class="arcade-hud" dir="ltr">
     <div class="hud-left">
-      <button type="button" id="hud-logo" class="hud-logo-btn" title="ymym">
+      <button type="button" id="hud-logo" class="hud-logo-btn" title="YMYM Winter World">
         <span class="hud-logo-text">YMYM</span>
         <span class="hud-logo-sub">WINTER WORLD</span>
       </button>
@@ -52,40 +55,143 @@
 
     <div class="hud-stats">
       <div class="hud-stat">
-        <span class="hud-stat-label">CLEARED</span>
+        <span class="hud-stat-label">DAYS</span>
         <span class="hud-stat-val"><span id="hud-cleared">0</span>/17</span>
       </div>
       <div class="hud-stat">
-        <span class="hud-stat-label">COINS</span>
-        <span class="hud-stat-val">🪙 <span id="hud-coins">000</span></span>
+        <span class="hud-stat-label">CARDS</span>
+        <span class="hud-stat-val"><span id="hud-cards">0</span>/34</span>
       </div>
     </div>
 
     <div class="hud-right">
-      <button type="button" id="music-toggle-btn" class="pixel-btn pixel-btn-gold hud-music-btn">
-        🎵 PLAY
+      <button type="button" id="hud-gallery-btn" class="pixel-btn pixel-btn-red hud-action-btn"
+        aria-label="Open Card Gallery">
+        🃏 CARDS
+      </button>
+      <button type="button" id="music-toggle-btn" class="pixel-btn pixel-btn-green hud-action-btn"
+        aria-label="Toggle Sound">
+        🔊 SOUND
       </button>
     </div>
   </header>
 
+  <!-- Festive Twinkling Christmas String Lights -->
+  <div class="xmas-lights-bar" aria-hidden="true">
+    <span class="bulb bulb-red"></span>
+    <span class="bulb bulb-green"></span>
+    <span class="bulb bulb-ice"></span>
+    <span class="bulb bulb-cream"></span>
+    <span class="bulb bulb-red"></span>
+    <span class="bulb bulb-green"></span>
+    <span class="bulb bulb-ice"></span>
+    <span class="bulb bulb-cream"></span>
+    <span class="bulb bulb-red"></span>
+    <span class="bulb bulb-green"></span>
+    <span class="bulb bulb-ice"></span>
+    <span class="bulb bulb-cream"></span>
+  </div>
+
   <!-- ========================================================================
-       SECRET ADMIN PANEL (Click YMYM logo 10 consecutive times to toggle)
+       SECRET DEVELOPER ADMIN PANEL (Click YMYM logo 10 consecutive times)
        ======================================================================== -->
-  <aside id="admin-panel" class="admin-panel is-hidden" dir="ltr" aria-label="Secret Admin Panel">
+  <aside id="admin-panel" class="admin-panel is-hidden" dir="ltr" aria-label="Developer Testing Panel">
     <div class="admin-header">
-      <span>★ ADMIN CHEAT MODE ★</span>
+      <span>★ DEV TEST PANEL ★</span>
       <button type="button" id="admin-close-btn" class="pixel-btn pixel-btn-red btn-xs">X</button>
     </div>
     <div class="admin-actions">
       <button type="button" id="admin-unlock-btn" class="pixel-btn pixel-btn-green btn-sm">
         UNLOCK ALL 17 DAYS: OFF
       </button>
+      <button type="button" id="admin-unlock-cards-btn" class="pixel-btn pixel-btn-ice btn-sm">
+        UNLOCK ALL 34 CARDS
+      </button>
+      <button type="button" id="admin-test-puzzle-btn" class="pixel-btn pixel-btn-ice btn-sm">
+        TEST FINAL PUZZLE
+      </button>
       <button type="button" id="admin-reset-btn" class="pixel-btn pixel-btn-red btn-sm">
-        RESET PROGRESS
+        RESET ALL PROGRESS
       </button>
     </div>
     <div id="admin-jump-grid" class="admin-jump-grid"></div>
   </aside>
+
+  <!-- ========================================================================
+       WELCOME SCREEN OVERLAY (Romantic Festive Intro)
+       ======================================================================== -->
+  <section id="welcome-screen" class="welcome-overlay is-hidden" role="dialog" aria-modal="true"
+    aria-labelledby="welcome-title">
+    <div class="welcome-card pixel-box">
+      <div class="welcome-ribbon" dir="ltr">🎄 YMYM WINTER WORLD ❄️</div>
+
+      <h2 id="welcome-title" class="welcome-heading" dir="ltr">
+        <span class="en-inline">for</span>
+        <span class="ar-inline" dir="rtl">نن عين احمد ❤️</span>
+      </h2>
+
+      <p class="welcome-intro" dir="rtl">
+        نورتي عالم الكريسماس الخاص بيكي يا نن عيني 😘<br />
+        كل يوم لحد رأس السنة مستنياكي مغامرات شتوية مليانة ألعاب و مفاجآت لحد ما توصلي للهدية الحقيقية المستخبية في آخر
+        الطريق ✨
+      </p>
+
+      <!-- 3 Big Milestone Pillars -->
+      <div class="welcome-pillars" dir="ltr">
+        <div class="pillar-pill pillar-red">
+          <span class="pillar-num">17</span>
+          <span class="pillar-lbl">DAYS</span>
+        </div>
+        <div class="pillar-pill pillar-green">
+          <span class="pillar-num">34</span>
+          <span class="pillar-lbl">CARDS</span>
+        </div>
+        <div class="pillar-pill pillar-gold">
+          <span class="pillar-num">1</span>
+          <span class="pillar-lbl">GRAND PRIZE</span>
+        </div>
+      </div>
+
+      <!-- 4-Part Experience Guide -->
+      <div class="welcome-guide-grid" dir="rtl">
+        <div class="guide-item">
+          <div class="guide-icon">🎮</div>
+          <div class="guide-body">
+            <div class="guide-title" dir="ltr">MINI-GAMES</div>
+            <p class="guide-desc">ألعاب كريسماس خفيفة ومتنوعة كل يوم بتختبر شطارتك وتفتحلك المفاجآت.</p>
+          </div>
+        </div>
+
+        <div class="guide-item">
+          <div class="guide-icon">💌</div>
+          <div class="guide-body">
+            <div class="guide-title" dir="ltr">34 CARDS</div>
+            <p class="guide-desc">رسائل و تحديات معمولة مخصوص عشانك بتتجمع في ألبومك الخاص وتقدري تفتحيها في أي وقت.</p>
+          </div>
+        </div>
+
+        <div class="guide-item">
+          <div class="guide-icon">🥊</div>
+          <div class="guide-body">
+            <div class="guide-title" dir="ltr">BOSS BATTLES</div>
+            <p class="guide-desc">تحدي البوكسات والبوسات اليومي في نهاية كل ليفل عشان ترفعي علم الفوز الأخضر!</p>
+          </div>
+        </div>
+
+        <div class="guide-item guide-item-finale">
+          <div class="guide-icon">🎁</div>
+          <div class="guide-body">
+            <div class="guide-title" dir="ltr">THE FINAL PUZZLE</div>
+            <p class="guide-desc">بعد آخر كارت يوم 1/1، لغز أخير سري هيفتحلك صندوق الهدية الذهبي والجائزة الحقيقية!</p>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="welcome-start-btn" class="pixel-btn pixel-btn-red welcome-cta-btn" dir="ltr">
+        🎄 START CHRISTMAS ADVENTURE ▶
+      </button>
+    </div>
+  </section>
 
   <!-- ========================================================================
        MAIN VIEWPORT CONTAINER
@@ -93,46 +199,83 @@
   <main class="game-shell">
     <!-- WORLD MAP SCREEN -->
     <section id="world-map-screen" class="world-map-screen">
+      <!-- Festive Hero Header -->
       <div class="hero-banner pixel-box box-red">
         <h1 class="hero-title" dir="ltr">
           <span class="en-inline">for</span>
           <span class="ar-inline" dir="rtl">نن عين احمد</span>
         </h1>
         <div class="hero-ymym-sub" dir="ltr">ymym🎄</div>
-        <p class="hero-subtitle" dir="rtl">
-          17 يوم ب17 لعبة وريني شطارتك✨
-        </p>
+
+        <div class="hero-quick-actions" dir="ltr">
+          <button type="button" id="open-gallery-hero-btn" class="pixel-btn pixel-btn-snow btn-sm">
+            🃏 CARD GALLERY (<span id="hero-cards-count">0/34</span>)
+          </button>
+          <button type="button" id="open-welcome-btn" class="pixel-btn pixel-btn-green btn-sm">
+            ❄ HOW IT WORKS
+          </button>
+          <button type="button" id="open-prize-hero-btn" class="pixel-btn pixel-btn-gold btn-sm is-hidden">
+            🏆 2027 GRAND PRIZE
+          </button>
+        </div>
+      </div>
+
+      <!-- World Map Progress & Next-Day Countdown Bar -->
+      <div class="map-progress-panel pixel-box box-snow" dir="ltr">
+        <div class="progress-stats-row">
+          <div class="p-stat-card p-stat-red">
+            <span class="p-stat-num" id="stat-unlocked-cards">0 / 34</span>
+            <span class="p-stat-lbl">CARDS UNLOCKED</span>
+          </div>
+          <div class="p-stat-card p-stat-green">
+            <span class="p-stat-num" id="stat-completed-days">0 / 17</span>
+            <span class="p-stat-lbl">DAYS COMPLETED</span>
+          </div>
+          <div class="p-stat-card p-stat-ice">
+            <span class="p-stat-num" id="stat-remaining-days">17</span>
+            <span class="p-stat-lbl">DAYS REMAINING</span>
+          </div>
+        </div>
+
+        <div id="next-unlock-bar" class="next-unlock-bar">
+          <span id="next-unlock-label" class="next-unlock-label">⏳ NEXT STAGE UNLOCKS IN:</span>
+          <span id="next-unlock-timer" class="next-unlock-timer">-- : -- : --</span>
+        </div>
       </div>
 
       <!-- 17-Day Super Mario Winter City Map -->
       <div class="map-board city-map-board pixel-box">
         <div class="map-board-header" dir="ltr">
           <span>❄ WINTER CITY MAP (DEC 16 – JAN 1)</span>
-          <span class="map-legend">🚩 CLEARED • ▶ OPEN • 🔒 LOCKED</span>
+          <div class="map-legend">
+            <span class="legend-chip chip-cleared">🚩 COMPLETED / REPLAY</span>
+            <span class="legend-chip chip-open">▶ AVAILABLE</span>
+            <span class="legend-chip chip-locked">🔒 LOCKED</span>
+          </div>
         </div>
 
         <div id="city-map-canvas" class="city-map-canvas" dir="ltr">
           <!-- Illustrated Winter City Scenery & Winding Road SVG -->
-          <svg class="city-road-svg" viewBox="0 0 600 1320" preserveAspectRatio="none" aria-hidden="true">
+          <svg class="city-road-svg" viewBox="0 0 600 1360" preserveAspectRatio="none" aria-hidden="true">
             <!-- Winter River & Frozen Pond -->
             <ellipse cx="470" cy="430" rx="110" ry="62" fill="#8CD3FF" stroke="#141414" stroke-width="4" />
-            <ellipse cx="455" cy="420" rx="70" ry="30" fill="#BFE8FF" opacity="0.7" />
+            <ellipse cx="455" cy="420" rx="70" ry="30" fill="#DDF4FF" opacity="0.75" />
             <path d="M 0 855 Q 190 810, 320 875 T 600 845 L 600 915 Q 410 950, 290 915 T 0 905 Z" fill="#8CD3FF"
               stroke="#141414" stroke-width="4" />
 
-            <!-- Winding Mario City Road (Dark Outline + Snowy Cobblestone Fill + Dashed Center) -->
+            <!-- Winding Winter Cobblestone Road (Dark Outline + Snowy Cream Fill + Red/Green Dashed Path) -->
             <path class="city-road-outline"
-              d="M 150 65 C 440 65, 480 185, 300 225 C 120 265, 110 385, 300 425 C 490 465, 490 585, 300 625 C 110 665, 110 785, 300 835 C 490 885, 490 1005, 300 1060 C 160 1105, 220 1190, 300 1235"
+              d="M 150 65 C 440 65, 480 185, 300 225 C 120 265, 110 385, 300 425 C 490 465, 490 585, 300 625 C 110 665, 110 785, 300 835 C 490 885, 490 1005, 300 1060 C 160 1105, 220 1200, 300 1255"
               fill="none" stroke="#141414" stroke-width="48" stroke-linecap="round" />
             <path class="city-road-fill"
-              d="M 150 65 C 440 65, 480 185, 300 225 C 120 265, 110 385, 300 425 C 490 465, 490 585, 300 625 C 110 665, 110 785, 300 835 C 490 885, 490 1005, 300 1060 C 160 1105, 220 1190, 300 1235"
-              fill="none" stroke="#E7C888" stroke-width="38" stroke-linecap="round" />
+              d="M 150 65 C 440 65, 480 185, 300 225 C 120 265, 110 385, 300 425 C 490 465, 490 585, 300 625 C 110 665, 110 785, 300 835 C 490 885, 490 1005, 300 1060 C 160 1105, 220 1200, 300 1255"
+              fill="none" stroke="#DCEEFF" stroke-width="38" stroke-linecap="round" />
             <path
-              d="M 150 65 C 440 65, 480 185, 300 225 C 120 265, 110 385, 300 425 C 490 465, 490 585, 300 625 C 110 665, 110 785, 300 835 C 490 885, 490 1005, 300 1060 C 160 1105, 220 1190, 300 1235"
-              fill="none" stroke="#FFFDF7" stroke-width="5" stroke-dasharray="14 14" stroke-linecap="round" />
+              d="M 150 65 C 440 65, 480 185, 300 225 C 120 265, 110 385, 300 425 C 490 465, 490 585, 300 625 C 110 665, 110 785, 300 835 C 490 885, 490 1005, 300 1060 C 160 1105, 220 1200, 300 1255"
+              fill="none" stroke="#E52521" stroke-width="5" stroke-dasharray="14 14" stroke-linecap="round" />
           </svg>
 
-          <!-- City Districts & Cozy Pixel Landmarks -->
+          <!-- City Districts & Cozy Pixel Landmarks (Visible on Mobile & Desktop) -->
           <div class="city-decor decor-1" aria-hidden="true">🎄🏠🎄</div>
           <div class="city-decor decor-2" aria-hidden="true">⛄✨</div>
           <div class="city-decor decor-3" aria-hidden="true">🏪🎄</div>
@@ -150,28 +293,81 @@
     </section>
 
     <!-- ========================================================================
-         ACTIVE DAY STAGE SCREEN (Mini-Games, Meme Cards, Boss Punch/Kiss, Finale)
+         ACTIVE DAY STAGE SCREEN (Mini-Games, Meme Cards, Boss Battles, Finale)
          ======================================================================== -->
     <section id="stage-screen" class="stage-screen is-hidden">
       <div class="stage-topbar" dir="ltr">
-        <button type="button" id="stage-back-map-btn" class="pixel-btn pixel-btn-gold btn-sm">
-          ◀ MAP
-        </button>
+        <div class="stage-nav-btns">
+          <button type="button" id="stage-back-map-btn" class="pixel-btn pixel-btn-snow btn-sm">
+            ◀ MAP
+          </button>
+          <button type="button" id="stage-prev-step-btn" class="pixel-btn pixel-btn-green btn-sm is-hidden" dir="ltr">
+            ◀ PREV
+          </button>
+        </div>
         <div class="stage-indicator">
           <span id="stage-day-badge" class="stage-day-badge">DAY 1 • DEC 16</span>
-          <span id="stage-step-label" class="stage-step-label">STAGE 1/4</span>
+          <span id="stage-step-label" class="stage-step-label">STEP 1 / 6</span>
         </div>
       </div>
+
+      <!-- Visual Day Step Progress Track -->
+      <div id="stage-progress-track" class="stage-progress-track" dir="ltr" aria-hidden="true"></div>
 
       <!-- Dynamic Stage Body rendered by script.js -->
       <div id="stage-body" class="stage-body"></div>
     </section>
   </main>
 
-  <!-- Toast Banner for Lock Notices & Celebrations -->
+  <!-- ========================================================================
+       COLLECTIBLE CARD GALLERY MODAL (34 CARDS)
+       ======================================================================== -->
+  <section id="gallery-modal" class="modal-overlay is-hidden" role="dialog" aria-modal="true"
+    aria-labelledby="gallery-title">
+    <div class="gallery-dialog pixel-box">
+      <div class="gallery-header" dir="ltr">
+        <div>
+          <h2 id="gallery-title" class="gallery-title">🃏 CHRISTMAS CARD GALLERY</h2>
+          <p id="gallery-subtitle" class="gallery-subtitle">0 / 34 CARDS COLLECTED</p>
+        </div>
+        <button type="button" id="gallery-close-btn" class="pixel-btn pixel-btn-red btn-sm">✕ CLOSE</button>
+      </div>
+
+      <div id="gallery-grid" class="gallery-grid" dir="ltr"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SINGLE CARD VIEWER LIGHTBOX MODAL (FROM GALLERY OR COMPLETION SCREEN)
+       ======================================================================== -->
+  <section id="card-viewer-modal" class="modal-overlay modal-overlay-top is-hidden" role="dialog" aria-modal="true"
+    aria-label="Unlocked Card Viewer">
+    <div id="card-viewer-content" class="card-viewer-dialog pixel-box"></div>
+  </section>
+
+  <!-- ========================================================================
+       FRIENDLY LOCKED-DAY MODAL
+       ======================================================================== -->
+  <section id="locked-day-modal" class="modal-overlay modal-overlay-top is-hidden" role="dialog" aria-modal="true"
+    aria-labelledby="locked-modal-title">
+    <div class="locked-dialog pixel-box">
+      <div class="locked-icon" aria-hidden="true">🔒🎄</div>
+      <h3 id="locked-modal-title" class="locked-title" dir="ltr">Not yet, Christmas explorer ❤️</h3>
+      <p id="locked-modal-en" class="locked-text-en" dir="ltr">This day unlocks on DEC 18.</p>
+      <p id="locked-modal-ar" class="locked-text-ar" dir="rtl">اليوم مقفول بامر من بابا نويل ❤️ الليفل ده هيفتح في
+        ميعاده
+        الساعة 12:00 منتصف الليل.</p>
+      <div id="locked-modal-countdown" class="locked-countdown-pill" dir="ltr">⏳ -- : -- : --</div>
+      <button type="button" id="locked-modal-close-btn" class="pixel-btn pixel-btn-green btn-sm" dir="ltr">
+        OK, I'LL WAIT ❤️
+      </button>
+    </div>
+  </section>
+
+  <!-- Toast Banner for Quick Celebrations & Notices -->
   <div id="toast-banner" class="toast-banner is-hidden" dir="rtl" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=20261217b"></script>
+  <script src="script.js?v=20261218k"></script>
 </body>
 
 </html>
